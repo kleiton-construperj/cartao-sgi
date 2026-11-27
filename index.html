@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartão SGI Construperj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F1; --card:#FFFFFF; --ink:#12344D; --muted:#4E6577; --line:#D3DDE0;
+  --q:#1F5FA8; --a:#2E8B57; --s:#C8362F; --sinal:#F2B705; --chip:#E2EAEC;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1B24; --card:#152733; --ink:#E6EEF2; --muted:#9FB3C0; --line:#2A4150;
+    --q:#6EA6EA; --a:#5CC28A; --s:#F0776F; --sinal:#F2C230; --chip:#1E3442; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1B24; --card:#152733; --ink:#E6EEF2; --muted:#9FB3C0; --line:#2A4150;
+  --q:#6EA6EA; --a:#5CC28A; --s:#F0776F; --sinal:#F2C230; --chip:#1E3442; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:2.1rem;line-height:1.05;margin:4px 0 6px;letter-spacing:.01em}
+.intro{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.todos{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.todos h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.25rem;margin:0 0 6px}
+.todos ul{margin:0;padding-left:18px}
+.todos li{margin:2px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+nav button{flex:0 0 auto;font:600 .95rem Barlow,Arial,sans-serif;color:var(--ink);background:var(--chip);border:2px solid transparent;border-radius:999px;padding:8px 14px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--card)}
+nav button:focus-visible,.revelar:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem;color:var(--muted);margin:4px 0 12px}
+.tag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;color:#fff;font:700 .8rem Barlow,Arial,sans-serif;flex:0 0 auto}
+.tag.q{background:var(--q)}.tag.a{background:var(--a)}.tag.s{background:var(--s)}
+.lg{display:inline-block;width:18px;height:12px;border-radius:3px}.lg.def{background:var(--ink)}.lg.prop{outline:1.5px dashed var(--muted);outline-offset:-1.5px}
+.legenda span{display:flex;align-items:center;gap:6px}
+
+.cartao{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cartao.ativo{display:block}
+.faixa{height:10px;background:repeating-linear-gradient(-45deg,var(--sinal) 0 14px,var(--ink) 14px 28px);transform-origin:left;}
+.cartao.ativo .faixa{animation:faixa .55s ease-out both}
+@keyframes faixa{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.corpo{padding:16px 16px 18px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cab h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.9rem;margin:0;line-height:1}
+.indicador{font-size:.9rem;color:var(--muted)}
+.indicador b{color:var(--ink)}
+.docs{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+.marca{margin:0 0 8px;color:var(--muted);font-weight:600}
+.missao{font-size:1.05rem;margin:8px 0 14px;padding-left:10px;border-left:4px solid var(--sinal)}
+.bloco{margin-top:14px}
+.bloco h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.2rem;margin:0 0 6px}
+.criticos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.criticos li{display:flex;gap:10px;align-items:flex-start}
+.criticos .tag{margin-top:1px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.duas{grid-template-columns:1fr}}
+.duas ul{margin:0;padding-left:18px}
+.duas li{margin:3px 0}
+.nunca li::marker{color:var(--s)}
+.auditor{margin-top:16px;border:2px dashed var(--line);border-radius:10px;padding:12px}
+.auditor p{margin:0}
+.pergunta{font-weight:600}
+.revelar{margin-top:10px;font:600 .95rem Barlow,Arial,sans-serif;background:var(--ink);color:var(--card);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.resposta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.resposta>div{overflow:hidden}
+.resposta.aberta{grid-template-rows:1fr}
+.resposta p{padding-top:10px}
+.inds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.inds li{border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:8px 10px}
+.inds li.prop{border-left:4px dashed var(--muted)}
+.ind-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ind-nome{font-weight:600;line-height:1.25}
+.meta{flex:0 0 auto;font:700 1rem "Barlow Condensed","Arial Narrow",Arial,sans-serif;padding:2px 8px;border-radius:4px;background:var(--ink);color:var(--card);white-space:nowrap}
+.prop .meta{background:transparent;color:var(--ink);outline:1.5px dashed var(--muted);outline-offset:-1.5px}
+.ind-como{margin:4px 0 0;font-size:.9rem}
+.ind-info{margin:3px 0 0;font-size:.8rem;color:var(--muted)}
+.cartao.ativo .inds li{animation:sobe .4s ease-out both}
+.cartao.ativo .inds li:nth-child(2){animation-delay:.08s}.cartao.ativo .inds li:nth-child(3){animation-delay:.16s}.cartao.ativo .inds li:nth-child(4){animation-delay:.24s}.cartao.ativo .inds li:nth-child(5){animation-delay:.32s}
+@keyframes sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cartao.ativo .inds li{animation:none}}
+[hidden]{display:none!important}
+.vez{display:inline-block;margin:10px 0 0 10px;color:var(--ink);font-weight:600}
+.quiz{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.quiz .corpo{padding:20px}
+.quiz .area{color:var(--muted);font-weight:600;margin:0}
+.quiz h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.9rem;line-height:1.1;margin:6px 0 16px}
+.opcoes{display:grid;gap:10px}
+.opcoes button{text-align:left;font:500 1rem Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.opcoes button:hover:not(:disabled){border-color:var(--ink)}
+.opcoes button:focus-visible,.quiz a:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+.opcoes button.certa{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--card))}
+.opcoes button.errada{border-color:var(--s);background:color-mix(in srgb,var(--s) 12%,var(--card));animation:treme .35s}
+.opcoes button:disabled{cursor:default}
+@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.veredito{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--sinal);background:var(--bg);border-radius:0 8px 8px 0}
+.veredito b{display:block;margin-bottom:4px}
+.quiz .rodape-q{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.quiz .rodape-q a{color:var(--ink);font-weight:600}
+.escolha{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.escolha a{font-weight:600;color:var(--ink);background:var(--chip);border-radius:999px;padding:8px 14px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.opcoes button.errada{animation:none}}
+.nome-campo{display:grid;gap:6px;margin:0 0 14px;font-weight:600;font-size:.95rem}
+.nome-campo input{font:500 1rem Barlow,Arial,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nome-campo input[aria-invalid="true"]{border-color:var(--s)}
+.envio{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.ativar{background:var(--card);border:2px solid var(--sinal);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.ativar summary{cursor:pointer;font:700 1.15rem "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.ativar .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.ativar label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.ativar input,.ativar select{width:100%;min-width:0;font:500 1rem Barlow,Arial,sans-serif;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ativar ol{margin:10px 0 0;padding-left:20px}.ativar li{margin:4px 0}
+.ativar .copiar{font:600 1rem Barlow,Arial,sans-serif;background:var(--ink);color:var(--card);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.ativar .ok{color:var(--a);font-weight:600;margin-left:8px}
+.ativar kbd{font:600 .85rem Consolas,monospace;background:var(--chip);border-radius:4px;padding:1px 5px}
+.perg{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.perg:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.perg .num{margin:0;color:var(--muted);font-size:.85rem;font-weight:600}
+.perg h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.45rem;line-height:1.15;margin:4px 0 12px}
+.concluido{margin:18px 0 0;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--a) 14%,var(--card));font-weight:600}
+.consulta .ativar,.consulta .vez{display:none!important}
+.rodape{margin-top:18px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cartao.ativo .faixa{animation:none}.resposta{transition:none}}
+
+@media print{
+  .quiz,.vez{display:none!important}
+  .inds li{animation:none!important;break-inside:avoid}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  header,nav,.legenda,.revelar,.rodape,.todos,.ativar{display:none}
+  .cartao{display:block!important;break-after:page;border:1px solid #999}
+  .resposta{grid-template-rows:1fr}
+  .faixa{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Cartão SGI da sua área</h1>
+  <p class="marca">Construperj, ISO 9001, 14001 e 45001</p>
+  <p class="intro">O que cada área precisa saber de cor no SGI: o que é crítico, o que o auditor vai pedir e o que nunca fazer, com base nos procedimentos do ConstruPOP.</p>
+</header>
+
+<details class="ativar" id="ativar">
+  <summary>Ativar o Minuto SGI neste computador</summary>
+  <p>Faz a pergunta abrir sozinha no seu computador. Preencha, copie o comando e cole no PowerShell. Leva 1 minuto.</p>
+  <div class="campos">
+    <label>Seu nome e sobrenome<input id="atNome" type="text" placeholder="Ex.: Larissa Alves"></label>
+    <label>Sua área<select id="atArea"></select></label>
+    <label>Frequência<select id="atModo"><option value="2" selected>Normal: 3 perguntas a cada 5 dias</option><option value="1">Teste: perguntas novas a cada 10 minutos</option></select></label>
+  </div>
+  <button class="copiar" id="atCopiar" type="button">Copiar comando</button><span class="ok" id="atOk" role="status"></span>
+  <ol>
+    <li>Aperte <kbd>Windows</kbd> + <kbd>X</kbd> e clique em <b>Terminal</b> (ou <b>Windows PowerShell</b>).</li>
+    <li>Clique dentro da janela, aperte <kbd>Ctrl</kbd> + <kbd>V</kbd> para colar e depois <kbd>Enter</kbd>.</li>
+    <li>A pergunta abre na hora. Pronto: daí em diante ela abre sozinha.</li>
+  </ol>
+  <p style="font-size:.85rem;color:var(--muted)">Para cancelar: cole no mesmo lugar <kbd>Unregister-ScheduledTask 'Minuto SGI' -Confirm:$false</kbd> e aperte Enter.</p>
+</details>
+<section class="todos" aria-label="Vale para todas as áreas">
+  <h2>Vale para todo mundo</h2>
+  <ul>
+    <li>Documento oficial é o que está no ConstruPOP. Confira código e revisão antes de usar.</li>
+    <li>Baixe formulários na hora do uso, sem emendas à mão, e salve na Intranet do setor.</li>
+    <li>Faça seus treinamentos no ConstruEDUCA e participe dos DDS.</li>
+    <li>Comunique acidentes, incidentes e desvios sem demora.</li>
+    <li>Exerça o direito de recusa diante de risco grave e iminente.</li>
+    <li>Conheça a Política de QSMS e sugira melhorias.</li>
+    <li>Toda área é medida pelo ICO nas auditorias (meta 85%) e pela Maturidade do processo nas entrevistas de campo (meta 70%).</li>
+  </ul>
+</section>
+
+<nav id="abas" role="tablist" aria-label="Áreas"></nav>
+<div class="legenda" aria-hidden="true">
+  <span><i class="tag q">Q</i> Qualidade</span>
+  <span><i class="tag a">A</i> Meio ambiente</span>
+  <span><i class="tag s">S</i> Segurança e saúde</span>
+  <span><i class="lg def"></i> Meta definida</span>
+  <span><i class="lg prop"></i> Meta proposta ou a definir</span>
+</div>
+
+<main id="cartoes"></main>
+<section id="quiz" class="quiz" hidden></section>
+
+<p class="rodape">Para imprimir, use “Imprimir” do navegador: sai um cartão por página.</p>
+</div>
+
+<script>
+const areas = [
+ {id:"operacional", nome:"Operacional", missao:"Executar a obra conforme projeto, documentos do cliente e procedimentos, com segurança.",
+  docs:"OPE-PO-01 a 10, QSMS-PG-12, 18, 20, 27 e 28",
+  inds:[["ICO do contrato", "≥ 85%", "Requisitos atendidos ÷ requisitos avaliados em auditorias e inspeções × 100", "Mensal", "Painel Gerencial SGI", 1], ["RNCs do contrato tratadas no prazo", "≥ 90%", "RNCs encerradas em até 15 dias ÷ RNCs encerradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Instrumentos com calibração válida", "100%", "Instrumentos calibrados ÷ instrumentos em uso × 100", "Mensal", "pendência do planejamento do SGI", 0], ["Atividades de risco com APR", "100%", "Atividades com APR assinada ÷ atividades de risco executadas × 100", "Semanal", "QSMS-PG-27", 0]],
+  crit:[["s","APR e PT antes de iniciar; altura, escavação e eletricidade só conforme QSMS-PG-12, 18 e 20."],["q","Executar pelo POP vigente e pelas diretrizes do cliente."],["q","Usar só instrumento de medição com calibração válida."],["a","Segregar resíduos nos coletores e manter kit de mitigação junto a óleos e químicos."]],
+  aud:["BOOK de procedimentos da obra (cópia controlada)","APR e PT assinadas","Listas de presença de DDS (SGI-FORM-14)","Certificados de calibração"],
+  nunca:["Usar documento de outra obra ou recebido por WhatsApp","Iniciar atividade de risco sem APR"],
+  p:"Qual versão do procedimento você está usando?",
+  r:"A publicada no ConstruPOP ou no BOOK da obra, conferindo código e revisão. Cópia baixada ou impressa por conta própria é não controlada."},
+ {id:"sst", nome:"SST", missao:"Prevenir acidentes e doenças e responder rápido quando algo acontece.",
+  docs:"QSMS-PG-16, 27, 30 e SGI-PG-08 (PAE)",
+  inds:[["Acidentes com afastamento", "0", "Contagem no mês e acumulada, por contrato", "Mensal", "reuniões de SST dos contratos", 1], ["Taxa de frequência (TF)", "A definir", "Acidentes com afastamento × 1.000.000 ÷ HHT", "Mensal", "reuniões de SST, cálculo da NBR 14280", 1], ["Taxa de gravidade (TG)", "A definir", "Dias perdidos e debitados × 1.000.000 ÷ HHT", "Mensal", "reuniões de SST, cálculo da NBR 14280", 1], ["Investigações no prazo", "100%", "Relatórios SST-FORM-17 em até 7 dias ÷ eventos investigados × 100", "Mensal", "QSMS-PG-16", 0]],
+  crit:[["s","Acidente comunicado ao supervisor em até 10 minutos; Alerta SMS (SST-FORM-18) em até 24 h."],["s","Comissão de investigação em até 48 h e relatório SST-FORM-17 em até 7 dias, com método de causa raiz."],["s","Entrega de EPI registrada na SST-FORM-01, auditada todo mês."],["s","Subcontratadas cumprindo os requisitos da QSMS-PG-30."],["a","Simulados de emergência realizados e registrados (SGI-FORM-13)."]],
+  aud:["Alertas SMS e relatórios de investigação","CAT quando aplicável","Fichas de EPI","Relatórios de simulado","Levantamento de perigos e riscos por obra"],
+  nunca:["Alterar o cenário antes de registrar","Deixar desvio sem registro","Liberar atividade sem APR"],
+  p:"Aconteceu um quase acidente agora. Qual é o fluxo?",
+  r:"O encarregado avisa o supervisor em até 10 minutos, que aciona o técnico de segurança. O técnico envia o Alerta SMS ao engenheiro ou coordenador em até 24 h e a investigação começa."},
+ {id:"meio-ambiente", nome:"Meio Ambiente", missao:"Prevenir a poluição e destinar corretamente tudo o que a obra gera.",
+  docs:"QSMS-PG-08 (PGRS), SGI-PG-07 (LAIA), SGI-PG-09",
+  inds:[["Incidentes ambientais", "0", "Vazamentos, derramamentos e emissões fora do padrão no mês", "Mensal", "Painel Meio Ambiente", 1], ["Licenças e condicionantes em dia", "100%", "Licenças válidas e condicionantes atendidas ÷ total aplicável × 100", "Mensal", "Painel Meio Ambiente", 1], ["Destinação de resíduos acompanhada", "100%", "Destinações com MTR e certificado ÷ destinações realizadas × 100", "Mensal", "Painel Meio Ambiente", 1], ["Inspeções de campo", "15 por mês", "Inspeções ambientais realizadas nas frentes de serviço", "Mensal", "Painel Meio Ambiente", 1]],
+  crit:[["a","Coleta seletiva com coletores identificados no padrão de cores CONAMA 275."],["a","Armazenamento temporário coberto, impermeável, com contenção e kit de mitigação para Classe I."],["a","Destinar só com transportador e destinador licenciados, guardando MTR e certificados."],["a","LAIA por obra e requisitos legais com evidência de cumprimento."]],
+  aud:["MTRs e certificados de destinação","Licenças de transportadores e destinadores","LAIA atualizado","Registros de desvio ambiental","PEAT quando o cliente exige"],
+  nunca:["Mandar entulho para bota-fora, encosta ou terreno vago","Misturar resíduo perigoso com comum"],
+  p:"Resíduo comum foi misturado com óleo. E agora?",
+  r:"Tudo passa a ser tratado como Classe I: segregar, acondicionar com contenção e destinar como perigoso, com MTR."},
+ {id:"almoxarifado", nome:"Almoxarifado", missao:"Receber, guardar e entregar material com rastreabilidade do pedido ao uso.",
+  docs:"ALMOX-PG-01 Rev.04, ALMOX-PG-03",
+  inds:[["Acuracidade do estoque", "A definir", "Itens com saldo físico igual ao do sistema ÷ itens inventariados × 100", "Mensal, até o 5º dia útil", "ALMOX-PG-01", 1], ["Documentação completa no recebimento", "A definir", "Recebimentos com OC, NF, fotos, certificados e FDS ÷ recebimentos × 100", "Mensal", "ALMOX-PG-01", 1], ["Requisições atendidas no prazo", "A definir", "Requisições entregues até a data de necessidade ÷ requisições × 100", "Mensal", "ALMOX-PG-01", 1], ["Recebimento por pessoa não autorizada", "0", "Recebimentos feitos por quem não está na ALMOX-FORM-11", "Mensal", "ALMOX-PG-01", 1]],
+  crit:[["q","Todo recebimento conferido no ALMOX-FORM-02: aceita, parcial, condicional ou recusada."],["q","Fora do almoxarifado só recebedor da ALMOX-FORM-11, e só areia, cimento, madeira, ferro, pedra, banheiro químico e concreto."],["s","Químico sem FDS é recusado; a FDS segue com o produto para quem vai usar."],["a","Químicos em bacia de contenção, separados por incompatibilidade; inflamáveis em armário metálico."],["s","EPI só com ALMOX-FORM-09 e registro na SST-FORM-01."]],
+  aud:["Checklists FORM-02 arquivados","Lista de recebedores autorizados","RNC de recebimento com fotos","Inventário x sistema","Fichas de EPI"],
+  nunca:["Entregar material sem FORM-04 assinado","Usar ou pagar material recebido sem autorização"],
+  p:"Chegou material avariado. O que você faz?",
+  r:"Registro no FORM-02 com fotos, bloqueio em quarentena, abro RNC se for crítico ou recorrente e comunico Suprimentos, que trata com o fornecedor."},
+ {id:"suprimentos", nome:"Suprimentos", missao:"Comprar e contratar com ética, de fornecedor qualificado, no prazo e no custo.",
+  docs:"SUP-PG-01 Rev.10, SUP-PG-02, COMP-POL-06",
+  inds:[["Avaliação de fornecedor", "A definir", "Fornecedores satisfatórios em qualidade e prazo ÷ fornecedores avaliados × 100", "Trimestral", "ALMOX-PG-01", 1], ["Compras críticas com 3 orçamentos", "100%", "Compras de EPI, engenharia e serviços ambientais com 3 orçamentos ÷ compras críticas × 100", "Mensal", "SUP-PG-01", 0], ["Compras emergenciais", "A definir", "Compras emergenciais ÷ total de compras × 100 (quanto menor, melhor)", "Mensal", "SUP-PG-01", 0]],
+  crit:[["q","Toda compra pela plataforma IZZY; fora dela, só “caixinha da obra” em emergência ou com aval da Diretoria."],["q","Itens críticos (EPI, engenharia, serviços ambientais) com 3 orçamentos e qualificação QSMS completa."],["a","Exigir licença ambiental, MTR ou CADRI e FDS quando aplicável."],["s","Mão de obra terceira no canteiro segue o SUP-PG-02."],["q","Reavaliar fornecedores todo ano e a cada contratação de conformidade legal."]],
+  aud:["Orçamentos rastreáveis no IZZY","Aprovação nos 3 níveis antes da OC","Documentos de qualificação","Reavaliação anual","NCs de fornecedor"],
+  nunca:["Comprar de parente de cliente ou colaborador sem aval da Diretoria","Emitir OC sem as 3 aprovações"],
+  p:"Posso cotar com fornecedor que ainda não está qualificado?",
+  r:"Sim, desde que a qualificação seja feita durante a cotação. Em emergência ela pode ser dispensada, mas a compra precisa ser regularizada no IZZY depois."},
+ {id:"frotas", nome:"Frotas", missao:"Manter veículos e equipamentos seguros, legais e com custo controlado.",
+  docs:"FRO-PG-01 Rev.01, COMP-POL-07, FRO-PG-03",
+  inds:[["Checklists diários preenchidos", "100%", "Checklists entregues ÷ dias de uso dos veículos × 100", "Semanal", "FRO-PG-01", 0], ["Preventivas em dia", "100%", "Veículos com preventiva no prazo ÷ frota ativa × 100", "Mensal", "FRO-PG-01", 0], ["Documentação regular", "100%", "Veículos com CRLV e documentos exigidos pelo CTB ÷ frota ativa × 100", "Mensal", "FRO-PG-01", 0], ["Acidentes de trânsito", "0", "Acidentes registrados na FRO-FORM-15", "Mensal", "FRO-PG-01", 0]],
+  crit:[["s","Checklist diário antes do uso (FRO-FORM-12 leve, 11 munck, 13 guindaste, 10 retro)."],["s","Só dirige quem é habilitado, designado e com CNH válida; CNH vencida ou suspensa recolhe o veículo."],["q","Plano de manutenção preventiva cumprido em cada contrato."],["a","Pneu fora de operação descartado com empresa legalizada e manifesto arquivado."],["s","Acidente: BO ou BRAT e FRO-FORM-15, com comunicação imediata à Segurança."]],
+  aud:["Checklists de mobilização e desmobilização (FRO-FORM-08)","Termos FRO-TER-02 assinados","Licenciamento e documentos","Registros de manutenção","Manifestos de descarte de pneus"],
+  nunca:["Usar veículo para fins pessoais","Identificar multa com dados de terceiros"],
+  p:"O que fazer antes de sair com o veículo?",
+  r:"Checklist diário: itens de segurança, óleo e água, pneus, combustível e documentos. Problema encontrado vai para Frotas antes de rodar."},
+ {id:"rh", nome:"RH", missao:"Garantir pessoas competentes, aptas e conscientes para cada função.",
+  docs:"RHU-PG-01 Rev.09, RHU-MT-01, SGI-PG-06",
+  inds:[["Treinamentos previstos x realizados", "A definir", "Treinamentos realizados ÷ previstos, por área × 100", "Mensal", "RHU-PG-01", 1], ["Eficácia de treinamento", "Nota ≥ 6", "Aprovados na avaliação do ConstruEDUCA ÷ avaliados × 100", "Bimestral", "ConstruEDUCA", 1], ["Horas de treinamento por colaborador", "A definir", "Total de horas de treinamento ÷ colaboradores", "Mensal", "RHU-PG-01", 1], ["Avaliações de experiência no prazo", "100%", "RH-FORM-06 devolvidos aos 45 e 90 dias ÷ previstos × 100", "Mensal", "RHU-PG-01", 0]],
+  crit:[["q","Descrição de cargo e matriz de competências atualizadas."],["q","Trilha no ConstruEDUCA pela matriz RHU-MT-01, com eficácia avaliada (nota mínima 6)."],["s","ASO antes da admissão e na troca de função, checando os riscos com a Segurança."],["q","Lista de presença em todo treinamento (RH-FORM-01) e LNT com os líderes (RH-FORM-14)."]],
+  aud:["Matriz de treinamentos","Certificados e listas de presença","Avaliações de eficácia","ASO","Avaliações de experiência de 45 e 90 dias"],
+  nunca:["Liberar alguém para a função sem treinamento mandatório","Contratar parente de cliente ou colaborador sem aval da Diretoria"],
+  p:"Como você comprova que alguém é competente?",
+  r:"Requisitos da descrição de cargo atendidos, treinamentos mandatórios válidos no ConstruEDUCA e eficácia aprovada."},
+ {id:"dp", nome:"DP", missao:"Manter vínculo, folha e saúde ocupacional legais e em dia.",
+  docs:"DP-PG-01 Rev.01, QSMS-PG-16",
+  inds:[["ASO vencidos em campo", "0", "Colaboradores ativos com ASO fora da validade", "Mensal", "RHU-PG-01", 0], ["CAT emitida no prazo legal", "100%", "CATs emitidas até o 1º dia útil após o acidente ÷ CATs devidas × 100", "Por evento", "Lei 8.213/91 e QSMS-PG-16", 0], ["Guias enviadas no prazo", "100%", "Guias de FGTS, IRRF, VT e VR enviadas ao Financeiro no prazo ÷ guias do mês × 100", "Mensal", "FIN-PG-01", 0]],
+  crit:[["s","Emitir a CAT quando o acidente for caracterizado, com ou sem afastamento."],["s","Controlar ASO admissional, periódico, de mudança de função e de retorno."],["q","Enviar ao Financeiro as guias de FGTS, IRRF, VT e VR no prazo."],["q","Documentação de admissão completa e enviada ao administrativo da obra no cliente."]],
+  aud:["CATs emitidas","ASO válidos","Documentação de admissão","Comprovantes de recolhimento"],
+  nunca:["Manter trabalhador em campo com ASO vencido","Atrasar a CAT"],
+  p:"Quem emite a CAT e quando?",
+  r:"O RH/DP, depois que o acidente é caracterizado como do trabalho, com ou sem afastamento. Uma via vai para o cliente."},
+ {id:"financeiro", nome:"Financeiro", missao:"Pagar e receber com controle, sigilo e conformidade.",
+  docs:"FIN-PG-01 Rev.01",
+  inds:[["Pagamentos dentro da alçada", "100%", "Pagamentos acima de R$ 2.000 liberados pela Diretoria Financeira ÷ pagamentos acima de R$ 2.000 × 100", "Mensal", "FIN-PG-01", 0], ["Fluxo de caixa conciliado", "Diário", "Conciliação bancária feita pela manhã no FIN-FORM-04", "Diário", "FIN-PG-01", 1], ["Caixinha com prestação de contas", "100%", "Prestações com notas legíveis ÷ usos do cartão × 100", "Mensal", "FIN-PG-01", 0]],
+  crit:[["q","Pagar só em conta da mesma titularidade do CNPJ da nota."],["q","Acima de R$ 2.000 a liberação é da Diretoria Financeira."],["q","Pagar compra só depois do recebimento validado pelo Almoxarifado."],["q","Caixinha só com termo FIN-FORM-11 e prestação de contas com notas legíveis."]],
+  aud:["Comprovantes de pagamento","Termos de responsabilidade","Conciliação e fluxo de caixa","NF emitida conforme medição aprovada"],
+  nunca:["Pagar sem autorização ou a parente de cliente ou colaborador","Divulgar valores fora da Diretoria"],
+  p:"Contas a Pagar pode liberar um pagamento de R$ 3.500?",
+  r:"Não. Acima de R$ 2.000 a liberação no banco é feita pela Diretoria Financeira."},
+ {id:"comercial", nome:"Comercial", missao:"Entender o que o cliente exige e só assumir o que a Construperj consegue entregar.",
+  docs:"Procedimento em atualização (planejamento do SGI)",
+  inds:[["Satisfação do cliente", "A definir", "Resultado da pesquisa de satisfação, por contrato", "Semestral", "objetivo estratégico Excelência", 0], ["Reclamações de cliente", "A definir", "RNCs com fonte “Reclamação do Cliente” no mês", "Mensal", "Painel Gerencial SGI", 1], ["Contratos com análise crítica", "100%", "Contratos analisados antes da assinatura ÷ contratos assinados × 100", "Mensal", "ISO 9001, item 8.2", 0]],
+  crit:[["q","Analisar contrato e requisitos do cliente antes de assumir o compromisso."],["q","Passar a proposta e as exigências do cliente para Operacional e Frotas mobilizarem."],["s","Levantar diretrizes de SST do cliente para entrarem no ConstruPOP."],["a","Identificar exigências ambientais do contrato, como licenças e planos de educação ambiental."]],
+  aud:["Evidência de análise crítica do contrato","Documentos do cliente incorporados","Pesquisa de satisfação","Reclamações tratadas como NC"],
+  nunca:["Aceitar prazo ou escopo sem consultar o Operacional"],
+  p:"O que fazer antes de fechar um contrato?",
+  r:"Confirmar que os requisitos do cliente estão claros, que temos capacidade de atender e registrar essa análise."},
+ {id:"ti", nome:"TI", missao:"Proteger e manter acessível a informação do SGI.",
+  docs:"COMP-POL-08, COMP-POL-09",
+  inds:[["Backups executados", "100%", "Backups diários concluídos ÷ backups programados × 100", "Mensal", "Integração SGI", 0], ["Teste de restauração", "1 por trimestre", "Restauração de uma amostra da Intranet com sucesso", "Trimestral", "COMP-POL-09", 0], ["Acessos revogados no desligamento", "100%", "Contas desativadas no dia do desligamento ÷ desligamentos × 100", "Mensal", "COMP-POL-09", 0]],
+  crit:[["q","Pastas da Intranet por setor, conforme matriz de permissão, com backup diário."],["q","ConstruPOP disponível e sempre na revisão vigente."],["q","Acessos criados na admissão e retirados no desligamento."],["q","Dados pessoais e uso de IA conforme as políticas de compliance."]],
+  aud:["Matriz de permissão","Evidência de backup e teste de restauração","Política de segurança da informação"],
+  nunca:["Liberar acesso sem autorização do gestor","Deixar ativa a conta de quem saiu"],
+  p:"Onde o colaborador deve salvar arquivos de trabalho?",
+  r:"Na pasta do setor na Intranet. Nunca no computador local, em pen drive ou em e-mail pessoal."},
+ {id:"sgi", nome:"SGI", missao:"Fazer o sistema funcionar, medir e provar que ele melhora.",
+  docs:"SGI-PG-01 Rev.06, SGI-PG-03, 04 e 09",
+  inds:[["RNCs tratadas no prazo", "≥ 90%", "RNCs encerradas em até 15 dias ÷ RNCs encerradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Tempo médio de tratamento", "< 14 dias", "Soma dos dias das RNCs concluídas ÷ RNCs concluídas no mês", "Mensal", "Painel Gerencial SGI", 1], ["Índice de retrabalho", "≤ 5%", "RNCs com retrabalho ÷ RNCs avaliadas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Taxa de falhas comportamentais", "≤ 20%", "RNCs de falha comportamental ÷ RNCs registradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Taxa de NC", "≤ 25%", "Áreas com NC ÷ áreas avaliadas no mês × 100", "Mensal", "Painel Gerencial SGI", 1]],
+  crit:[["q","Documento passa por proposta, padronização, aprovação e publicação no ConstruPOP; revalidação a cada 24 meses."],["q","NC com contenção, causa raiz e eficácia verificada (SGI-FORM-06); se ineficaz, recomeça."],["q","Auditorias internas com cronograma, plano, checklist e relatório."],["a","Requisitos legais com evidências periódicas de cumprimento."],["q","Análise crítica pela direção registrada em ata (SGI-FORM-08)."]],
+  aud:["Lista mestra (SGI-FORM-11)","RNCs com eficácia","Programa de auditoria","Ata de análise crítica","Matriz de requisitos legais","Política e objetivos"],
+  nunca:["Fechar ação sem verificar eficácia","Publicar documento sem aprovação"],
+  p:"Quando uma ação corretiva pode ser encerrada?",
+  r:"Quando o SGI verifica e registra a eficácia. Se foi ineficaz, o ciclo recomeça."}
+];
+
+const quiz={};
+const INICIO=new Date(2026,10,30).getTime(), CICLO=5*864e5;
+// Modo teste: link terminado em ~N (ex.: #pergunta-sgi~10) troca a pergunta a cada N minutos
+let CICLO_MIN=0;
+function periodo(){
+  const t=Date.now();
+  if(CICLO_MIN>0){const d=new Date();d.setHours(0,0,0,0);const base=d.getTime(),c=CICLO_MIN*6e4,p=Math.floor((t+9e4-base)/c);return {chave:"m"+CICLO_MIN+"-"+base+"-"+p,idx:p,prox:base+(p+1)*c,hora:true};}
+  const p=Math.max(0,Math.floor((t-INICIO)/CICLO));
+  return {chave:p,idx:p,prox:INICIO+(p+1)*CICLO,hora:false};
+}
+let timerQuiz=null;
+const nomesTag={q:"Qualidade",a:"Meio ambiente",s:"Segurança e saúde"};
+const abas=document.getElementById("abas"), cartoes=document.getElementById("cartoes");
+
+areas.forEach(a=>{
+  const b=document.createElement("button");
+  b.textContent=a.nome; b.setAttribute("role","tab"); b.dataset.id=a.id;
+  b.addEventListener("click",()=>{ location.hash=a.id; });
+  abas.appendChild(b);
+
+  const c=document.createElement("article");
+  c.className="cartao"; c.id="c-"+a.id; c.setAttribute("role","tabpanel");
+  c.innerHTML=`<div class="faixa"></div><div class="corpo">
+   <div class="cab"><h2>${a.nome}</h2></div>
+   <p class="docs">Documentos-base: ${a.docs}</p>
+   <p class="missao">${a.missao}</p>
+   <div class="bloco"><h3>O que é crítico</h3><ul class="criticos">
+     ${a.crit.map(([t,x])=>`<li><i class="tag ${t}" title="${nomesTag[t]}">${t.toUpperCase()}</i><span>${x}</span></li>`).join("")}
+   </ul></div>
+   <div class="bloco"><h3>Indicadores</h3><ul class="inds">
+     ${a.inds.map(i=>`<li class="${(i[5]&&i[1]!=="A definir")?"def":"prop"}"><div class="ind-top"><span class="ind-nome">${i[0]}</span><span class="meta">${i[1]}</span></div><p class="ind-como">${i[2]}</p><p class="ind-info">${i[3]}. ${i[5]?"Definido em: ":"Proposta com base em: "}${i[4]}</p></li>`).join("")}
+   </ul></div>
+   <div class="bloco duas">
+     <div><h3>O auditor vai pedir</h3><ul>${a.aud.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+     <div><h3>Nunca faça</h3><ul class="nunca">${a.nunca.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   </div>
+   <div class="auditor">
+     <p class="pergunta">O auditor pergunta: “${a.p}”</p>
+     <button class="revelar" aria-expanded="false">Ver a resposta esperada</button>
+     <div class="resposta"><div><p>${a.r}</p></div></div>
+     <a class="vez" href="#pergunta-${a.id}">Fazer o Minuto SGI</a>
+   </div></div>`;
+  const btn=c.querySelector(".revelar"), resp=c.querySelector(".resposta");
+  btn.addEventListener("click",()=>{
+    const aberta=resp.classList.toggle("aberta");
+    btn.setAttribute("aria-expanded",aberta);
+    btn.textContent=aberta?"Esconder a resposta":"Ver a resposta esperada";
+  });
+  cartoes.appendChild(c);
+});
+
+let mostrar=function(){
+  let id=(location.hash||"").slice(1);
+  const so=id.startsWith("so-"); if(so) id=id.slice(3);
+  abas.hidden=so; document.body.classList.toggle("modo-area",so);
+  const alvo=areas.some(a=>a.id===id)?id:areas[0].id;
+  abas.querySelectorAll("button").forEach(b=>{
+    const sel=b.dataset.id===alvo; b.setAttribute("aria-selected",sel);
+    if(sel) b.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
+  cartoes.querySelectorAll(".cartao").forEach(c=>{
+    const at=c.id==="c-"+alvo;
+    if(at){ c.classList.remove("ativo"); void c.offsetWidth; }
+    c.classList.toggle("ativo",at);
+  });
+}
+
+const vQuiz=document.getElementById("quiz");
+const blocosNormais=[document.querySelector("header"),document.getElementById("ativar"),document.querySelector(".todos"),abas,document.querySelector(".legenda"),cartoes,document.querySelector(".rodape")];
+function fmt(t){return new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});}
+function lerResp(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function gravarResp(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+// Envio das respostas para a planilha (Power Automate)
+const ENVIO_URL="";
+let NOME_HASH="";
+function arrumaNome(n){const min=["da","de","do","das","dos","e"];return String(n).trim().replace(/\s+/g," ").toLowerCase().split(" ").map((w,i)=>i>0&&min.includes(w)?w:w.charAt(0).toUpperCase()+w.slice(1)).join(" ");}
+function nomeAtual(){if(NOME_HASH){const n=arrumaNome(NOME_HASH); if(lerResp("sgi-nome")!==n) gravarResp("sgi-nome",n); return n;} return lerResp("sgi-nome")||"";}
+function pad(n){return String(n).padStart(2,"0");}
+function agora(){const d=new Date();const data=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());return {data,datahora:data+" "+pad(d.getHours())+":"+pad(d.getMinutes())};}
+function lerFila(){try{return JSON.parse(localStorage.getItem("sgi-fila")||"[]");}catch(e){return [];}}
+function gravarFila(f){try{localStorage.setItem("sgi-fila",JSON.stringify(f));}catch(e){}}
+async function postar(reg){
+  const r=await fetch(ENVIO_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(reg)});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+}
+async function enviarFila(){
+  const f=lerFila(); if(!f.length) return;
+  const resto=[];
+  for(const reg of f){ try{await postar(reg);}catch(e){resto.push(reg);} }
+  gravarFila(resto);
+}
+async function enviarResposta(reg,el){
+  try{ await postar(reg); if(el) el.textContent="Resposta registrada."; }
+  catch(e){ const f=lerFila(); f.push(reg); gravarFila(f); if(el) el.textContent="Sem conexão agora: a resposta será enviada na próxima vez."; }
+}
+const POR_CICLO=3;
+// Embaralha as alternativas de forma fixa por pergunta (a mesma ordem para todos)
+function ordem(q){let h=2166136261;for(const ch of q[0]){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
+  const idx=q[1].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){h=Math.imul(h^(h>>>13),1103515245)>>>0;const j=h%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]];}return idx;}
+function mostrarQuiz(id){
+  const area=areas.find(a=>a.id===id);
+  enviarFila();
+  const P=periodo(), per=P.idx, prox=P.prox;
+  clearTimeout(timerQuiz);
+  timerQuiz=setTimeout(()=>mostrar(),Math.max(1000,prox-Date.now()+1000));
+  if(!area){
+    vQuiz.innerHTML=`<div class="faixa"></div><div class="corpo"><p class="area">Minuto SGI</p><h2>Escolha sua área</h2><div class="escolha">${areas.map(a=>`<a href="#pergunta-${a.id}">${a.nome}</a>`).join("")}</div></div>`;
+    return;
+  }
+  const lista=quiz[id], n=Math.min(POR_CICLO,lista.length);
+  const idxs=[...Array(n)].map((_,k)=>(per*POR_CICLO+k)%lista.length);
+  const quando=P.hora?"às "+new Date(prox).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"em "+fmt(prox);
+  vQuiz.innerHTML=`<div class="faixa"></div><div class="corpo">
+    <p class="area">Minuto SGI · ${area.nome}</p>
+    <h2>${n} perguntas do auditor</h2>
+    ${nomeAtual()?"":`<label class="nome-campo">Seu nome (só na primeira vez)<input id="sgiNome" type="text" autocomplete="name" placeholder="Nome e sobrenome"></label>`}
+    ${idxs.map((qi,k)=>`<section class="perg" data-k="${k}"><p class="num">Pergunta ${k+1} de ${n}</p><h3>${lista[qi][0]}</h3><div class="opcoes">${ordem(lista[qi]).map(i=>`<button data-i="${i}">${lista[qi][1][i]}</button>`).join("")}</div><div class="fim"></div></section>`).join("")}
+    <p class="concluido" hidden></p>
+    <div class="rodape-q"><span>Próximas perguntas ${quando}</span><a href="#${id}">Ver o cartão de ${area.nome}</a></div>
+  </div>`;
+  let respondidas=0;
+  function checarFim(){
+    if(respondidas<n) return;
+    const c=vQuiz.querySelector(".concluido"); c.hidden=false;
+    c.textContent=`Pronto! Você respondeu as ${n} perguntas. As próximas chegam ${quando}.`;
+  }
+  vQuiz.querySelectorAll(".perg").forEach(sec=>{
+    const k=+sec.dataset.k, q=lista[idxs[k]], chave="sgi-"+id+"-"+P.chave+"-"+k;
+    const bts=[...sec.querySelectorAll(".opcoes button")], fim=sec.querySelector(".fim");
+    function responder(i){
+      bts.forEach(b=>b.disabled=true);
+      const bt=x=>bts.find(b=>+b.dataset.i===x);
+      bt(q[2]).classList.add("certa");
+      if(i!==q[2]) bt(i).classList.add("errada");
+      fim.innerHTML=`<p class="veredito"><b>${i===q[2]?"Isso mesmo!":"Quase. A resposta certa está em verde."}</b>${q[3]}</p>`;
+      respondidas++; checarFim();
+    }
+    bts.forEach(b=>b.addEventListener("click",()=>{
+      const i=+b.dataset.i, campo=vQuiz.querySelector("#sgiNome");
+      if(campo){
+        const nm=campo.value.trim();
+        if(nm.length<3){campo.focus();campo.setAttribute("aria-invalid","true");campo.placeholder="Digite seu nome para responder";campo.scrollIntoView({block:"center"});return;}
+        gravarResp("sgi-nome",arrumaNome(nm)); campo.closest("label").remove();
+      }
+      gravarResp(chave,i);responder(i);
+      const st=document.createElement("p"); st.className="envio"; st.textContent="Registrando resposta..."; fim.appendChild(st);
+      const t=agora();
+      enviarResposta({datahora:t.datahora,data:t.data,nome:nomeAtual(),area:area.nome,pergunta:q[0],respostaDada:q[1][i],respostaCorreta:q[1][q[2]],acertou:i===q[2]?"Sim":"Não",modo:CICLO_MIN?"teste":"normal"},st);
+      const prox=sec.nextElementSibling; if(prox&&prox.classList.contains("perg")) setTimeout(()=>prox.scrollIntoView({behavior:"smooth",block:"start"}),900);
+    }));
+    const ant=CICLO_MIN?null:lerResp(chave); if(ant!==null&&q[1][+ant]!==undefined) responder(+ant);
+  });
+  // Já respondeu tudo neste ciclo e a janela foi aberta pelo agendamento: fecha sozinha
+  if(!CICLO_MIN && respondidas>=n && history.length===1){
+    const c=vQuiz.querySelector(".concluido"); c.textContent+=" Esta janela fecha sozinha.";
+    setTimeout(()=>{try{window.close();}catch(e){}},8000);
+  }
+}
+const mostrarCartao=mostrar;
+mostrar=function(){
+  let h0=(location.hash||"").slice(1);
+  const mn=h0.match(/@([^@]*)$/);
+  if(mn){ try{NOME_HASH=decodeURIComponent(mn[1]).trim();}catch(e){NOME_HASH=mn[1];} h0=h0.slice(0,mn.index); }
+  const mm=h0.match(/~(\d+)$/);
+  CICLO_MIN=mm?Math.max(1,+mm[1]):0;
+  const h=h0.replace(/~\d+$/,"");
+  const ehQuiz=h==="pergunta"||h.startsWith("pergunta-");
+  blocosNormais.forEach(el=>{if(el) el.hidden=ehQuiz;});
+  vQuiz.hidden=!ehQuiz;
+  if(ehQuiz){ mostrarQuiz(h.replace(/^pergunta-?/,"")); window.scrollTo(0,0); }
+  else mostrarCartao();
+};
+
+// Ativação: monta um comando PowerShell que copia este cartão e cria o agendamento
+(function(){
+  const sel=document.getElementById("atArea");
+  sel.innerHTML=areas.map(a=>`<option value="${a.id}">${a.nome}</option>`).join("");
+  const n=document.getElementById("atNome"); n.value=lerResp("sgi-nome")||"";
+  function q(v){return "'"+String(v).replace(/'/g,"''")+"'";}
+  function caminhoAtual(){
+    let p=decodeURIComponent(location.pathname);
+    if(/^\/[A-Za-z]:/.test(p)) p=p.slice(1);
+    return p.replace(/\//g,"\\");
+  }
+  document.getElementById("atCopiar").addEventListener("click",async()=>{
+    const ok=document.getElementById("atOk"), nome=n.value.trim();
+    if(nome.length<3){n.focus();ok.textContent="Digite seu nome.";return;}
+    gravarResp("sgi-nome",nome);
+    const cmd=[
+      "$nome="+q(nome)+"; $area="+q(sel.value)+"; $modo="+q(document.getElementById("atModo").value)+"; $origem="+q(caminhoAtual()),
+      "$dest=Join-Path $env:USERPROFILE 'MinutoSGI'; New-Item -ItemType Directory -Force $dest | Out-Null",
+      "$arq=Join-Path $dest 'cartao-sgi.html'; if($origem -ne $arq){Copy-Item -LiteralPath $origem -Destination $arq -Force}",
+      "$suf=''; if($modo -eq '1'){$suf='~10'}",
+      "$url=([uri]$arq).AbsoluteUri+'#pergunta-'+$area+$suf+'@'+[uri]::EscapeDataString($nome)",
+      "$nav=@(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\")|Where-Object{Test-Path $_}|Select-Object -First 1",
+      "$a=New-ScheduledTaskAction -Execute $nav -Argument ('--new-window '+$url)",
+      "$cfg=New-ScheduledTaskSettingsSet -StartWhenAvailable; if($modo -eq '1'){$d=New-ScheduledTaskTrigger -Daily -At '08:00'; $d.Repetition=(New-ScheduledTaskTrigger -Once -At '08:00' -RepetitionInterval (New-TimeSpan -Minutes 10) -RepetitionDuration (New-TimeSpan -Hours 10)).Repetition; $tr=@($d); $agora=Get-Date; $fim=Get-Date -Hour 18 -Minute 0 -Second 0; if(($fim-$agora).TotalMinutes -gt 11){$tr+=New-ScheduledTaskTrigger -Once -At $agora.AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 10) -RepetitionDuration ($fim-$agora.AddMinutes(1))}} else {$tr=@(New-ScheduledTaskTrigger -Daily -At '08:30')}",
+      "Register-ScheduledTask -TaskName 'Minuto SGI' -Action $a -Trigger $tr -Settings $cfg -Force | Out-Null",
+      "Start-Process $nav ('--new-window '+$url)",
+      "Write-Host 'Minuto SGI ativado!' -ForegroundColor Green"
+    ].join("; ");
+    try{ await navigator.clipboard.writeText(cmd); }
+    catch(e){ const t=document.createElement("textarea"); t.value=cmd; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    ok.textContent="Comando copiado! Agora siga os passos abaixo.";
+  });
+})();
+document.documentElement.classList.add("consulta");
+if(/\/MinutoSGI\//i.test(decodeURIComponent(location.pathname))){ const at=document.getElementById("ativar"); if(at) at.remove(); }
+window.addEventListener("hashchange",()=>mostrar());
+mostrar();
+</script>
+</body>
+</html>
