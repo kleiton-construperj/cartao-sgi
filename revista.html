@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turma do SGI – Revista em quadrinhos Construperj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F1;--card:#fff;--ink:#12344D;--muted:#4E6577;--line:#D3DDE0;--q:#1F5FA8;--a:#2E8B57;--s:#C8362F;--sinal:#F2B705;--chip:#E2EAEC;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,"Segoe UI",Arial,sans-serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.faixa{height:10px;background:repeating-linear-gradient(-45deg,var(--sinal) 0 14px,var(--ink) 14px 28px)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}
+nav a{flex:0 0 auto;font:600 .95rem Barlow,Arial,sans-serif;color:var(--ink);background:var(--chip);border-radius:999px;padding:8px 14px;text-decoration:none}
+nav a[aria-current="true"]{background:var(--ink);color:#fff}
+nav a:focus-visible{outline:3px solid var(--sinal);outline-offset:2px}
+.pagina{background:var(--card);border:3px solid var(--ink);border-radius:6px;margin:0 0 22px;overflow:hidden}
+.pagina .miolo{padding:14px}
+/* capa */
+.capa .miolo{text-align:center;padding:22px 16px 18px;background:radial-gradient(circle at 50% 35%,#FFF4C7 0,#FFE27A 45%,#F2B705 100%)}
+.capa h1{font:400 clamp(2.6rem,9vw,4.6rem)/0.95 Bangers,Impact,sans-serif;letter-spacing:.04em;margin:6px 0 4px;color:var(--ink);text-shadow:3px 3px 0 #fff}
+.capa .sub{font:700 1.05rem "Barlow Condensed",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.capa .num{display:inline-block;background:var(--s);color:#fff;font:400 1.1rem Bangers,Impact,sans-serif;letter-spacing:.06em;padding:3px 12px;border-radius:4px;transform:rotate(-3deg)}
+.capa svg{width:100%;height:auto;display:block;margin-top:8px}
+.turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:12px 0 0;padding:0;list-style:none;text-align:left}
+.turma li{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:5px 8px;font-size:.85rem;line-height:1.2}
+.turma b{font:400 1.05rem Bangers,Impact,sans-serif;letter-spacing:.04em;display:block}
+.capa .dica{font-size:.9rem;margin:12px 0 0;color:var(--ink)}
+/* história */
+.topo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding:10px 14px;background:var(--ink);color:#fff}
+.topo .area{font:400 1rem Bangers,Impact,sans-serif;letter-spacing:.08em;background:var(--sinal);color:var(--ink);padding:3px 10px;border-radius:3px}
+.topo h2{font:400 clamp(1.5rem,4.6vw,2.1rem)/1 Bangers,Impact,sans-serif;letter-spacing:.04em;margin:0}
+.quadros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.quadros{grid-template-columns:1fr}}
+.q{position:relative;border:3px solid var(--ink);border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:#fff}
+.q svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.q .n{position:absolute;left:0;top:0;background:var(--sinal);color:var(--ink);font:700 .78rem/1.15 "Comic Neue",Barlow,sans-serif;padding:4px 8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);max-width:62%;z-index:2}
+.q .num{position:absolute;right:5px;bottom:4px;font:400 .8rem Bangers,Impact,sans-serif;color:var(--ink);opacity:.6}
+.bal{position:absolute;background:#fff;border:2.5px solid #111;border-radius:16px;padding:5px 8px;font:700 clamp(.72rem,1.55vw,.9rem)/1.15 "Comic Neue","Comic Sans MS",Barlow,sans-serif;color:#111;z-index:3;text-align:center}
+.bal::after,.bal::before{content:"";position:absolute;left:var(--cauda,50%);width:0;height:0;transform:translateX(-50%)}
+.bal::before{bottom:-14px;border:9px solid transparent;border-top:14px solid #111;border-bottom:0}
+.bal::after{bottom:-9px;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+@media (max-width:620px){.bal{font-size:.92rem}}
+.bal.voz{border-style:dashed;border-radius:6px;background:#F7FBFF}.bal.voz::before,.bal.voz::after{display:none}
+.licao{margin-top:12px;display:grid;grid-template-columns:1.4fr 1fr;gap:12px;border:3px dashed var(--ink);border-radius:6px;padding:10px 12px;background:#FFFBEA}
+@media (max-width:620px){.licao{grid-template-columns:1fr}}
+.licao h3{font:400 1.25rem Bangers,Impact,sans-serif;letter-spacing:.05em;margin:0 0 4px}
+.licao ul{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:.88rem}
+.licao li{display:flex;gap:7px;align-items:flex-start}
+.tag{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:4px;color:#fff;font:700 .72rem Barlow,Arial,sans-serif;flex:0 0 auto;margin-top:1px}
+.tag.q{background:var(--q)}.tag.a{background:var(--a)}.tag.s{background:var(--s)}
+.nunca li::before{content:"✕";color:var(--s);font-weight:700;flex:0 0 auto}
+.docs{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.rodape{font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px}
+.rodape a{color:var(--ink);font-weight:600}
+.fim .miolo{background:#FFFBEA}
+.fim h2{font:400 2rem Bangers,Impact,sans-serif;letter-spacing:.04em;margin:0 0 6px}
+.fim ul{margin:0;padding-left:20px}
+.fim li{margin:3px 0}
+[hidden]{display:none!important}
+.so .capa,.so .fim{display:none!important}
+.so nav{display:none}
+@page{size:A4;margin:9mm}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  nav,.rodape .web{display:none}
+  .pagina{break-after:page;margin:0;border-width:2px;height:278mm;display:flex;flex-direction:column}
+  .pagina:last-child{break-after:auto}
+  .pagina .miolo{flex:1;display:flex;flex-direction:column}
+  .quadros{grid-template-columns:1fr 1fr!important;gap:7px}
+  .q{aspect-ratio:10/9}
+  .bal{font-size:10.5pt;padding:6px 9px}
+  .q .n{font-size:9.5pt}
+  .licao{margin-top:auto}
+  .licao ul{font-size:10pt}
+  .licao h3{font-size:16pt}
+  .topo h2{font-size:24pt}
+  .capa h1{font-size:64pt}
+  .capa svg{margin:30px 0}
+  .turma li{font-size:10pt}
+  .fim h2{font-size:28pt}
+  .fim li{font-size:12pt;margin:6px 0}
+  .capa .miolo{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="menu" aria-label="Histórias por área"></nav>
+<main id="revista"></main>
+</div>
+<script>
+const areas = [
+ {id:"operacional", nome:"Operacional", missao:"Executar a obra conforme projeto, documentos do cliente e procedimentos, com segurança.",
+  docs:"OPE-PO-01 a 10, QSMS-PG-12, 18, 20, 27 e 28",
+  inds:[["ICO do contrato", "≥ 85%", "Requisitos atendidos ÷ requisitos avaliados em auditorias e inspeções × 100", "Mensal", "Painel Gerencial SGI", 1], ["RNCs do contrato tratadas no prazo", "≥ 90%", "RNCs encerradas em até 15 dias ÷ RNCs encerradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Instrumentos com calibração válida", "100%", "Instrumentos calibrados ÷ instrumentos em uso × 100", "Mensal", "pendência do planejamento do SGI", 0], ["Atividades de risco com APR", "100%", "Atividades com APR assinada ÷ atividades de risco executadas × 100", "Semanal", "QSMS-PG-27", 0]],
+  crit:[["s","APR e PT antes de iniciar; altura, escavação e eletricidade só conforme QSMS-PG-12, 18 e 20."],["q","Executar pelo POP vigente e pelas diretrizes do cliente."],["q","Usar só instrumento de medição com calibração válida."],["a","Segregar resíduos nos coletores e manter kit de mitigação junto a óleos e químicos."]],
+  aud:["BOOK de procedimentos da obra (cópia controlada)","APR e PT assinadas","Listas de presença de DDS (SGI-FORM-14)","Certificados de calibração"],
+  nunca:["Usar documento de outra obra ou recebido por WhatsApp","Iniciar atividade de risco sem APR"],
+  p:"Qual versão do procedimento você está usando?",
+  r:"A publicada no ConstruPOP ou no BOOK da obra, conferindo código e revisão. Cópia baixada ou impressa por conta própria é não controlada."},
+ {id:"sst", nome:"SST", missao:"Prevenir acidentes e doenças e responder rápido quando algo acontece.",
+  docs:"QSMS-PG-16, 27, 30 e SGI-PG-08 (PAE)",
+  inds:[["Acidentes com afastamento", "0", "Contagem no mês e acumulada, por contrato", "Mensal", "reuniões de SST dos contratos", 1], ["Taxa de frequência (TF)", "A definir", "Acidentes com afastamento × 1.000.000 ÷ HHT", "Mensal", "reuniões de SST, cálculo da NBR 14280", 1], ["Taxa de gravidade (TG)", "A definir", "Dias perdidos e debitados × 1.000.000 ÷ HHT", "Mensal", "reuniões de SST, cálculo da NBR 14280", 1], ["Investigações no prazo", "100%", "Relatórios SST-FORM-17 em até 7 dias ÷ eventos investigados × 100", "Mensal", "QSMS-PG-16", 0]],
+  crit:[["s","Acidente comunicado ao supervisor em até 10 minutos; Alerta SMS (SST-FORM-18) em até 24 h."],["s","Comissão de investigação em até 48 h e relatório SST-FORM-17 em até 7 dias, com método de causa raiz."],["s","Entrega de EPI registrada na SST-FORM-01, auditada todo mês."],["s","Subcontratadas cumprindo os requisitos da QSMS-PG-30."],["a","Simulados de emergência realizados e registrados (SGI-FORM-13)."]],
+  aud:["Alertas SMS e relatórios de investigação","CAT quando aplicável","Fichas de EPI","Relatórios de simulado","Levantamento de perigos e riscos por obra"],
+  nunca:["Alterar o cenário antes de registrar","Deixar desvio sem registro","Liberar atividade sem APR"],
+  p:"Aconteceu um quase acidente agora. Qual é o fluxo?",
+  r:"O encarregado avisa o supervisor em até 10 minutos, que aciona o técnico de segurança. O técnico envia o Alerta SMS ao engenheiro ou coordenador em até 24 h e a investigação começa."},
+ {id:"meio-ambiente", nome:"Meio Ambiente", missao:"Prevenir a poluição e destinar corretamente tudo o que a obra gera.",
+  docs:"QSMS-PG-08 (PGRS), SGI-PG-07 (LAIA), SGI-PG-09",
+  inds:[["Incidentes ambientais", "0", "Vazamentos, derramamentos e emissões fora do padrão no mês", "Mensal", "Painel Meio Ambiente", 1], ["Licenças e condicionantes em dia", "100%", "Licenças válidas e condicionantes atendidas ÷ total aplicável × 100", "Mensal", "Painel Meio Ambiente", 1], ["Destinação de resíduos acompanhada", "100%", "Destinações com MTR e certificado ÷ destinações realizadas × 100", "Mensal", "Painel Meio Ambiente", 1], ["Inspeções de campo", "15 por mês", "Inspeções ambientais realizadas nas frentes de serviço", "Mensal", "Painel Meio Ambiente", 1]],
+  crit:[["a","Coleta seletiva com coletores identificados no padrão de cores CONAMA 275."],["a","Armazenamento temporário coberto, impermeável, com contenção e kit de mitigação para Classe I."],["a","Destinar só com transportador e destinador licenciados, guardando MTR e certificados."],["a","LAIA por obra e requisitos legais com evidência de cumprimento."]],
+  aud:["MTRs e certificados de destinação","Licenças de transportadores e destinadores","LAIA atualizado","Registros de desvio ambiental","PEAT quando o cliente exige"],
+  nunca:["Mandar entulho para bota-fora, encosta ou terreno vago","Misturar resíduo perigoso com comum"],
+  p:"Resíduo comum foi misturado com óleo. E agora?",
+  r:"Tudo passa a ser tratado como Classe I: segregar, acondicionar com contenção e destinar como perigoso, com MTR."},
+ {id:"almoxarifado", nome:"Almoxarifado", missao:"Receber, guardar e entregar material com rastreabilidade do pedido ao uso.",
+  docs:"ALMOX-PG-01 Rev.04, ALMOX-PG-03",
+  inds:[["Acuracidade do estoque", "A definir", "Itens com saldo físico igual ao do sistema ÷ itens inventariados × 100", "Mensal, até o 5º dia útil", "ALMOX-PG-01", 1], ["Documentação completa no recebimento", "A definir", "Recebimentos com OC, NF, fotos, certificados e FDS ÷ recebimentos × 100", "Mensal", "ALMOX-PG-01", 1], ["Requisições atendidas no prazo", "A definir", "Requisições entregues até a data de necessidade ÷ requisições × 100", "Mensal", "ALMOX-PG-01", 1], ["Recebimento por pessoa não autorizada", "0", "Recebimentos feitos por quem não está na ALMOX-FORM-11", "Mensal", "ALMOX-PG-01", 1]],
+  crit:[["q","Todo recebimento conferido no ALMOX-FORM-02: aceita, parcial, condicional ou recusada."],["q","Fora do almoxarifado só recebedor da ALMOX-FORM-11, e só areia, cimento, madeira, ferro, pedra, banheiro químico e concreto."],["s","Químico sem FDS é recusado; a FDS segue com o produto para quem vai usar."],["a","Químicos em bacia de contenção, separados por incompatibilidade; inflamáveis em armário metálico."],["s","EPI só com ALMOX-FORM-09 e registro na SST-FORM-01."]],
+  aud:["Checklists FORM-02 arquivados","Lista de recebedores autorizados","RNC de recebimento com fotos","Inventário x sistema","Fichas de EPI"],
+  nunca:["Entregar material sem FORM-04 assinado","Usar ou pagar material recebido sem autorização"],
+  p:"Chegou material avariado. O que você faz?",
+  r:"Registro no FORM-02 com fotos, bloqueio em quarentena, abro RNC se for crítico ou recorrente e comunico Suprimentos, que trata com o fornecedor."},
+ {id:"suprimentos", nome:"Suprimentos", missao:"Comprar e contratar com ética, de fornecedor qualificado, no prazo e no custo.",
+  docs:"SUP-PG-01 Rev.10, SUP-PG-02, COMP-POL-06",
+  inds:[["Avaliação de fornecedor", "A definir", "Fornecedores satisfatórios em qualidade e prazo ÷ fornecedores avaliados × 100", "Trimestral", "ALMOX-PG-01", 1], ["Compras críticas com 3 orçamentos", "100%", "Compras de EPI, engenharia e serviços ambientais com 3 orçamentos ÷ compras críticas × 100", "Mensal", "SUP-PG-01", 0], ["Compras emergenciais", "A definir", "Compras emergenciais ÷ total de compras × 100 (quanto menor, melhor)", "Mensal", "SUP-PG-01", 0]],
+  crit:[["q","Toda compra pela plataforma IZZY; fora dela, só “caixinha da obra” em emergência ou com aval da Diretoria."],["q","Itens críticos (EPI, engenharia, serviços ambientais) com 3 orçamentos e qualificação QSMS completa."],["a","Exigir licença ambiental, MTR ou CADRI e FDS quando aplicável."],["s","Mão de obra terceira no canteiro segue o SUP-PG-02."],["q","Reavaliar fornecedores todo ano e a cada contratação de conformidade legal."]],
+  aud:["Orçamentos rastreáveis no IZZY","Aprovação nos 3 níveis antes da OC","Documentos de qualificação","Reavaliação anual","NCs de fornecedor"],
+  nunca:["Comprar de parente de cliente ou colaborador sem aval da Diretoria","Emitir OC sem as 3 aprovações"],
+  p:"Posso cotar com fornecedor que ainda não está qualificado?",
+  r:"Sim, desde que a qualificação seja feita durante a cotação. Em emergência ela pode ser dispensada, mas a compra precisa ser regularizada no IZZY depois."},
+ {id:"frotas", nome:"Frotas", missao:"Manter veículos e equipamentos seguros, legais e com custo controlado.",
+  docs:"FRO-PG-01 Rev.01, COMP-POL-07, FRO-PG-03",
+  inds:[["Checklists diários preenchidos", "100%", "Checklists entregues ÷ dias de uso dos veículos × 100", "Semanal", "FRO-PG-01", 0], ["Preventivas em dia", "100%", "Veículos com preventiva no prazo ÷ frota ativa × 100", "Mensal", "FRO-PG-01", 0], ["Documentação regular", "100%", "Veículos com CRLV e documentos exigidos pelo CTB ÷ frota ativa × 100", "Mensal", "FRO-PG-01", 0], ["Acidentes de trânsito", "0", "Acidentes registrados na FRO-FORM-15", "Mensal", "FRO-PG-01", 0]],
+  crit:[["s","Checklist diário antes do uso (FRO-FORM-12 leve, 11 munck, 13 guindaste, 10 retro)."],["s","Só dirige quem é habilitado, designado e com CNH válida; CNH vencida ou suspensa recolhe o veículo."],["q","Plano de manutenção preventiva cumprido em cada contrato."],["a","Pneu fora de operação descartado com empresa legalizada e manifesto arquivado."],["s","Acidente: BO ou BRAT e FRO-FORM-15, com comunicação imediata à Segurança."]],
+  aud:["Checklists de mobilização e desmobilização (FRO-FORM-08)","Termos FRO-TER-02 assinados","Licenciamento e documentos","Registros de manutenção","Manifestos de descarte de pneus"],
+  nunca:["Usar veículo para fins pessoais","Identificar multa com dados de terceiros"],
+  p:"O que fazer antes de sair com o veículo?",
+  r:"Checklist diário: itens de segurança, óleo e água, pneus, combustível e documentos. Problema encontrado vai para Frotas antes de rodar."},
+ {id:"rh", nome:"RH", missao:"Garantir pessoas competentes, aptas e conscientes para cada função.",
+  docs:"RHU-PG-01 Rev.09, RHU-MT-01, SGI-PG-06",
+  inds:[["Treinamentos previstos x realizados", "A definir", "Treinamentos realizados ÷ previstos, por área × 100", "Mensal", "RHU-PG-01", 1], ["Eficácia de treinamento", "Nota ≥ 6", "Aprovados na avaliação do ConstruEDUCA ÷ avaliados × 100", "Bimestral", "ConstruEDUCA", 1], ["Horas de treinamento por colaborador", "A definir", "Total de horas de treinamento ÷ colaboradores", "Mensal", "RHU-PG-01", 1], ["Avaliações de experiência no prazo", "100%", "RH-FORM-06 devolvidos aos 45 e 90 dias ÷ previstos × 100", "Mensal", "RHU-PG-01", 0]],
+  crit:[["q","Descrição de cargo e matriz de competências atualizadas."],["q","Trilha no ConstruEDUCA pela matriz RHU-MT-01, com eficácia avaliada (nota mínima 6)."],["s","ASO antes da admissão e na troca de função, checando os riscos com a Segurança."],["q","Lista de presença em todo treinamento (RH-FORM-01) e LNT com os líderes (RH-FORM-14)."]],
+  aud:["Matriz de treinamentos","Certificados e listas de presença","Avaliações de eficácia","ASO","Avaliações de experiência de 45 e 90 dias"],
+  nunca:["Liberar alguém para a função sem treinamento mandatório","Contratar parente de cliente ou colaborador sem aval da Diretoria"],
+  p:"Como você comprova que alguém é competente?",
+  r:"Requisitos da descrição de cargo atendidos, treinamentos mandatórios válidos no ConstruEDUCA e eficácia aprovada."},
+ {id:"dp", nome:"DP", missao:"Manter vínculo, folha e saúde ocupacional legais e em dia.",
+  docs:"DP-PG-01 Rev.01, QSMS-PG-16",
+  inds:[["ASO vencidos em campo", "0", "Colaboradores ativos com ASO fora da validade", "Mensal", "RHU-PG-01", 0], ["CAT emitida no prazo legal", "100%", "CATs emitidas até o 1º dia útil após o acidente ÷ CATs devidas × 100", "Por evento", "Lei 8.213/91 e QSMS-PG-16", 0], ["Guias enviadas no prazo", "100%", "Guias de FGTS, IRRF, VT e VR enviadas ao Financeiro no prazo ÷ guias do mês × 100", "Mensal", "FIN-PG-01", 0]],
+  crit:[["s","Emitir a CAT quando o acidente for caracterizado, com ou sem afastamento."],["s","Controlar ASO admissional, periódico, de mudança de função e de retorno."],["q","Enviar ao Financeiro as guias de FGTS, IRRF, VT e VR no prazo."],["q","Documentação de admissão completa e enviada ao administrativo da obra no cliente."]],
+  aud:["CATs emitidas","ASO válidos","Documentação de admissão","Comprovantes de recolhimento"],
+  nunca:["Manter trabalhador em campo com ASO vencido","Atrasar a CAT"],
+  p:"Quem emite a CAT e quando?",
+  r:"O RH/DP, depois que o acidente é caracterizado como do trabalho, com ou sem afastamento. Uma via vai para o cliente."},
+ {id:"financeiro", nome:"Financeiro", missao:"Pagar e receber com controle, sigilo e conformidade.",
+  docs:"FIN-PG-01 Rev.01",
+  inds:[["Pagamentos dentro da alçada", "100%", "Pagamentos acima de R$ 2.000 liberados pela Diretoria Financeira ÷ pagamentos acima de R$ 2.000 × 100", "Mensal", "FIN-PG-01", 0], ["Fluxo de caixa conciliado", "Diário", "Conciliação bancária feita pela manhã no FIN-FORM-04", "Diário", "FIN-PG-01", 1], ["Caixinha com prestação de contas", "100%", "Prestações com notas legíveis ÷ usos do cartão × 100", "Mensal", "FIN-PG-01", 0]],
+  crit:[["q","Pagar só em conta da mesma titularidade do CNPJ da nota."],["q","Acima de R$ 2.000 a liberação é da Diretoria Financeira."],["q","Pagar compra só depois do recebimento validado pelo Almoxarifado."],["q","Caixinha só com termo FIN-FORM-11 e prestação de contas com notas legíveis."]],
+  aud:["Comprovantes de pagamento","Termos de responsabilidade","Conciliação e fluxo de caixa","NF emitida conforme medição aprovada"],
+  nunca:["Pagar sem autorização ou a parente de cliente ou colaborador","Divulgar valores fora da Diretoria"],
+  p:"Contas a Pagar pode liberar um pagamento de R$ 3.500?",
+  r:"Não. Acima de R$ 2.000 a liberação no banco é feita pela Diretoria Financeira."},
+ {id:"comercial", nome:"Comercial", missao:"Entender o que o cliente exige e só assumir o que a Construperj consegue entregar.",
+  docs:"Procedimento em atualização (planejamento do SGI)",
+  inds:[["Satisfação do cliente", "A definir", "Resultado da pesquisa de satisfação, por contrato", "Semestral", "objetivo estratégico Excelência", 0], ["Reclamações de cliente", "A definir", "RNCs com fonte “Reclamação do Cliente” no mês", "Mensal", "Painel Gerencial SGI", 1], ["Contratos com análise crítica", "100%", "Contratos analisados antes da assinatura ÷ contratos assinados × 100", "Mensal", "ISO 9001, item 8.2", 0]],
+  crit:[["q","Analisar contrato e requisitos do cliente antes de assumir o compromisso."],["q","Passar a proposta e as exigências do cliente para Operacional e Frotas mobilizarem."],["s","Levantar diretrizes de SST do cliente para entrarem no ConstruPOP."],["a","Identificar exigências ambientais do contrato, como licenças e planos de educação ambiental."]],
+  aud:["Evidência de análise crítica do contrato","Documentos do cliente incorporados","Pesquisa de satisfação","Reclamações tratadas como NC"],
+  nunca:["Aceitar prazo ou escopo sem consultar o Operacional"],
+  p:"O que fazer antes de fechar um contrato?",
+  r:"Confirmar que os requisitos do cliente estão claros, que temos capacidade de atender e registrar essa análise."},
+ {id:"ti", nome:"TI", missao:"Proteger e manter acessível a informação do SGI.",
+  docs:"COMP-POL-08, COMP-POL-09",
+  inds:[["Backups executados", "100%", "Backups diários concluídos ÷ backups programados × 100", "Mensal", "Integração SGI", 0], ["Teste de restauração", "1 por trimestre", "Restauração de uma amostra da Intranet com sucesso", "Trimestral", "COMP-POL-09", 0], ["Acessos revogados no desligamento", "100%", "Contas desativadas no dia do desligamento ÷ desligamentos × 100", "Mensal", "COMP-POL-09", 0]],
+  crit:[["q","Pastas da Intranet por setor, conforme matriz de permissão, com backup diário."],["q","ConstruPOP disponível e sempre na revisão vigente."],["q","Acessos criados na admissão e retirados no desligamento."],["q","Dados pessoais e uso de IA conforme as políticas de compliance."]],
+  aud:["Matriz de permissão","Evidência de backup e teste de restauração","Política de segurança da informação"],
+  nunca:["Liberar acesso sem autorização do gestor","Deixar ativa a conta de quem saiu"],
+  p:"Onde o colaborador deve salvar arquivos de trabalho?",
+  r:"Na pasta do setor na Intranet. Nunca no computador local, em pen drive ou em e-mail pessoal."},
+ {id:"sgi", nome:"SGI", missao:"Fazer o sistema funcionar, medir e provar que ele melhora.",
+  docs:"SGI-PG-01 Rev.06, SGI-PG-03, 04 e 09",
+  inds:[["RNCs tratadas no prazo", "≥ 90%", "RNCs encerradas em até 15 dias ÷ RNCs encerradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Tempo médio de tratamento", "< 14 dias", "Soma dos dias das RNCs concluídas ÷ RNCs concluídas no mês", "Mensal", "Painel Gerencial SGI", 1], ["Índice de retrabalho", "≤ 5%", "RNCs com retrabalho ÷ RNCs avaliadas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Taxa de falhas comportamentais", "≤ 20%", "RNCs de falha comportamental ÷ RNCs registradas × 100", "Mensal", "Painel Gerencial SGI", 1], ["Taxa de NC", "≤ 25%", "Áreas com NC ÷ áreas avaliadas no mês × 100", "Mensal", "Painel Gerencial SGI", 1]],
+  crit:[["q","Documento passa por proposta, padronização, aprovação e publicação no ConstruPOP; revalidação a cada 24 meses."],["q","NC com contenção, causa raiz e eficácia verificada (SGI-FORM-06); se ineficaz, recomeça."],["q","Auditorias internas com cronograma, plano, checklist e relatório."],["a","Requisitos legais com evidências periódicas de cumprimento."],["q","Análise crítica pela direção registrada em ata (SGI-FORM-08)."]],
+  aud:["Lista mestra (SGI-FORM-11)","RNCs com eficácia","Programa de auditoria","Ata de análise crítica","Matriz de requisitos legais","Política e objetivos"],
+  nunca:["Fechar ação sem verificar eficácia","Publicar documento sem aprovação"],
+  p:"Quando uma ação corretiva pode ser encerrada?",
+  r:"Quando o SGI verifica e registra a eficácia. Se foi ineficaz, o ciclo recomeça."}
+];
+// ===== Arte da Turma do SGI (personagens e cenários originais, desenhados em SVG) =====
+const PELE={a:"#F5D3B5",b:"#E2B48C",c:"#C68C5F",d:"#8D5A3B",e:"#5E3A26"};
+const TURMA={
+  iris:  {nome:"Íris",  papel:"Auditora do SGI", pele:"c",cabelo:"coque",corCab:"#2B1B14",camisa:"#12344D",calca:"#2C3E50",capacete:"#FFFFFF",oculos:1,brinco:1},
+  tiao:  {nome:"Tião",  papel:"Encarregado de obra", pele:"b",cabelo:"curto",corCab:"#3A2A1E",camisa:"#5B7083",calca:"#34495E",capacete:"#F2B705",colete:1,bigode:1},
+  juca:  {nome:"Juca",  papel:"Ajudante", pele:"e",cabelo:"curto",corCab:"#1B1B1B",camisa:"#7F8C8D",calca:"#2C3E50",capacete:"#1F5FA8",colete:1},
+  bruno: {nome:"Bruno", papel:"Técnico de Segurança", pele:"a",cabelo:"curto",corCab:"#6B4226",camisa:"#FFFFFF",calca:"#34495E",capacete:"#2E8B57",barba:1},
+  dani:  {nome:"Dani",  papel:"Meio Ambiente", pele:"d",cabelo:"cacheado",corCab:"#24160F",camisa:"#2E8B57",calca:"#2C3E50",capacete:"#FFFFFF"},
+  neide: {nome:"Neide", papel:"Almoxarife", pele:"b",cabelo:"curto",corCab:"#9AA3A8",camisa:"#1F5FA8",calca:"#2C3E50",brinco:1,oculos:1},
+  carla: {nome:"Carla", papel:"Suprimentos", pele:"a",cabelo:"longo",corCab:"#7A4B2A",camisa:"#7D3C98",calca:"#2C3E50"},
+  rafa:  {nome:"Rafa",  papel:"Frotas", pele:"c",cabelo:"curto",corCab:"#1B1B1B",camisa:"#566573",calca:"#2C3E50",capacete:"#FFFFFF"},
+  ze:    {nome:"Zé",    papel:"Operador de munck", pele:"b",cabelo:"careca",corCab:"#3A2A1E",camisa:"#E67E22",calca:"#34495E",capacete:"#E67E22",bigode:1,colete:1},
+  paula: {nome:"Paula", papel:"RH", pele:"d",cabelo:"longo",corCab:"#1B1B1B",camisa:"#C0392B",calca:"#2C3E50",brinco:1},
+  marcos:{nome:"Marcos",papel:"DP", pele:"a",cabelo:"curto",corCab:"#2B1B14",camisa:"#16A085",calca:"#2C3E50",oculos:1,gravata:"#12344D"},
+  sergio:{nome:"Sérgio",papel:"Financeiro", pele:"c",cabelo:"curto",corCab:"#B8BEC2",camisa:"#ECF0F1",calca:"#2C3E50",gravata:"#C0392B",bigode:1},
+  renata:{nome:"Renata",papel:"Comercial", pele:"b",cabelo:"rabo",corCab:"#5A3825",camisa:"#E8735A",calca:"#2C3E50",brinco:1},
+  lucas: {nome:"Lucas", papel:"TI", pele:"e",cabelo:"cacheado",corCab:"#1B1B1B",camisa:"#34495E",calca:"#2C3E50",fone:1},
+  ent:   {nome:"Entregador", papel:"Fornecedor", pele:"c",cabelo:"bone",corCab:"#C0392B",camisa:"#C0392B",calca:"#2C3E50"}
+};
+
+function braco(x1,y1,x2,y2,cor,pele,mx,my){
+  const d=mx!==undefined?`M${x1},${y1} Q${mx},${my} ${x2},${y2}`:`M${x1},${y1} L${x2},${y2}`;
+  return `<path d="${d}" stroke="${cor}" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="${x2}" cy="${y2}" r="7" fill="${pele}"/>`;
+}
+function pessoa(id,o){
+  const c=TURMA[id], p=PELE[c.pele], s=o.s||1, x=o.x, y=o.y||288, humor=o.humor||"feliz", pose=o.pose||"normal";
+  const cap=o.obra&&c.capacete?c.capacete:(o.capacete||null);
+  const fx=o.vira?-1:1;
+  let g=`<g transform="translate(${x},${y}) scale(${s*fx},${s})">`;
+  // sombra
+  g+=`<ellipse cx="0" cy="0" rx="34" ry="6" fill="#000" opacity=".12"/>`;
+  // cabelo longo atrás
+  if(c.cabelo==="longo") g+=`<path d="M-28,-150 Q-30,-100 -22,-96 L22,-96 Q30,-100 28,-150 Z" fill="${c.corCab}"/>`;
+  if(c.cabelo==="rabo") g+=`<path d="M20,-160 Q46,-150 34,-112 Q30,-130 18,-140 Z" fill="${c.corCab}"/>`;
+  // pernas e sapatos
+  g+=`<rect x="-20" y="-60" width="17" height="54" rx="5" fill="${c.calca}"/><rect x="3" y="-60" width="17" height="54" rx="5" fill="${c.calca}"/>`;
+  g+=`<ellipse cx="-13" cy="-5" rx="13" ry="6" fill="#1E1E1E"/><ellipse cx="13" cy="-5" rx="13" ry="6" fill="#1E1E1E"/>`;
+  // braço de trás (esquerdo) desenhado antes do tronco em algumas poses
+  const cm=c.camisa;
+  let bE=braco(-24,-108,-33,-64,cm,p), bD=braco(24,-108,33,-64,cm,p), extra="";
+  if(pose==="aponta") bD=braco(24,-108,64,-136,cm,p,46,-112);
+  if(pose==="acena") bD=braco(24,-108,44,-166,cm,p,48,-130);
+  if(pose==="pensa") bD=braco(24,-106,10,-128,cm,p,40,-80);
+  if(pose==="pare") bD=braco(24,-108,62,-118,cm,p,46,-104)+`<rect x="56" y="-134" width="13" height="20" rx="5" fill="${p}"/>`;
+  if(pose==="bracos") {bE=braco(-24,-104,16,-88,cm,p,-20,-84); bD=braco(24,-104,-16,-92,cm,p,20,-88);}
+  if(pose==="telefone") {bD=braco(24,-108,24,-146,cm,p,44,-112); extra=`<rect x="20" y="-160" width="10" height="20" rx="2" fill="#222"/>`;}
+  if(pose==="prancheta") {bD=braco(24,-108,18,-80,cm,p,38,-84); extra=`<rect x="4" y="-108" width="30" height="38" rx="3" fill="#A0522D"/><rect x="8" y="-102" width="22" height="29" fill="#fff"/><path d="M11,-96h16M11,-90h16M11,-84h12" stroke="#999" stroke-width="2"/><rect x="13" y="-111" width="12" height="6" rx="2" fill="#777"/>`;}
+  if(pose==="carrega") {bE=braco(-24,-104,-14,-78,cm,p,-36,-86); bD=braco(24,-104,14,-78,cm,p,36,-86); extra=o.carga||"";}
+  if(pose==="comemora") {bE=braco(-24,-108,-44,-166,cm,p,-48,-130); bD=braco(24,-108,44,-166,cm,p,48,-130);}
+  // tronco
+  g+=`<rect x="-28" y="-120" width="56" height="66" rx="15" fill="${cm}" stroke="rgba(0,0,0,.08)"/>`;
+  if(c.colete) g+=`<path d="M-28,-112 Q-28,-120 -16,-120 L-8,-120 L-8,-56 L-28,-56Z M28,-112 Q28,-120 16,-120 L8,-120 L8,-56 L28,-56Z" fill="#F57C00"/><rect x="-28" y="-90" width="20" height="5" fill="#F9E79F"/><rect x="8" y="-90" width="20" height="5" fill="#F9E79F"/><rect x="-28" y="-74" width="20" height="5" fill="#F9E79F"/><rect x="8" y="-74" width="20" height="5" fill="#F9E79F"/>`;
+  if(c.gravata) g+=`<path d="M-4,-118 L4,-118 L6,-86 L0,-78 L-6,-86Z" fill="${c.gravata}"/>`;
+  if(id==="iris") g+=`<path d="M-10,-120 L0,-104 L10,-120" fill="#fff"/>`;
+  if(id==="lucas") g+=`<path d="M-14,-120 Q0,-108 14,-120" stroke="#2C3E50" stroke-width="4" fill="none"/>`;
+  g+=bE+bD+extra;
+  // pescoço e cabeça
+  g+=`<rect x="-7" y="-128" width="14" height="12" fill="${p}"/>`;
+  g+=`<circle cx="-25" cy="-148" r="6" fill="${p}"/><circle cx="25" cy="-148" r="6" fill="${p}"/>`;
+  if(c.brinco) g+=`<circle cx="-25" cy="-140" r="2.5" fill="#F2B705"/><circle cx="25" cy="-140" r="2.5" fill="#F2B705"/>`;
+  g+=`<circle cx="0" cy="-150" r="25" fill="${p}"/>`;
+  if(c.barba) g+=`<path d="M-24,-152 Q-24,-118 0,-118 Q24,-118 24,-152 Q20,-132 0,-131 Q-20,-132 -24,-152Z" fill="${c.corCab}"/>`;
+  // cabelo (se não houver capacete)
+  if(!cap){
+    if(c.cabelo==="curto") g+=`<path d="M-26,-148 Q-28,-180 0,-178 Q28,-180 26,-148 Q22,-166 0,-166 Q-18,-166 -26,-148Z" fill="${c.corCab}"/>`;
+    if(c.cabelo==="coque") g+=`<circle cx="0" cy="-178" r="11" fill="${c.corCab}"/><path d="M-26,-146 Q-28,-180 0,-177 Q28,-180 26,-146 Q20,-165 0,-163 Q-20,-165 -26,-146Z" fill="${c.corCab}"/>`;
+    if(c.cabelo==="longo"||c.cabelo==="rabo") g+=`<path d="M-27,-140 Q-30,-182 0,-178 Q30,-182 27,-140 Q24,-162 4,-164 Q-14,-158 -27,-140Z" fill="${c.corCab}"/>`;
+    if(c.cabelo==="cacheado") g+=[[-20,-166],[-8,-174],[6,-175],[18,-168],[25,-156],[-25,-156]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="11" fill="${c.corCab}"/>`).join("");
+    if(c.cabelo==="bone") g+=`<path d="M-26,-152 Q-26,-182 0,-180 Q26,-182 26,-152Z" fill="${c.corCab}"/><path d="M20,-156 L46,-152 Q46,-148 20,-150Z" fill="${c.corCab}"/>`;
+  }else{
+    if(c.cabelo==="longo"||c.cabelo==="rabo"||c.cabelo==="cacheado"||c.cabelo==="coque") g+=`<path d="M-25,-150 Q-27,-136 -22,-130 L-20,-150Z M25,-150 Q27,-136 22,-130 L20,-150Z" fill="${c.corCab}"/>`;
+    g+=`<path d="M-28,-154 Q-28,-190 0,-190 Q28,-190 28,-154Z" fill="${cap}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="-34" y="-157" width="68" height="7" rx="3.5" fill="${cap}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><path d="M0,-189 L0,-158" stroke="rgba(0,0,0,.18)" stroke-width="5"/>`;
+  }
+  if(c.fone) g+=`<path d="M-26,-152 Q-26,-184 0,-184 Q26,-184 26,-152" stroke="#222" stroke-width="4" fill="none"/><rect x="-31" y="-158" width="9" height="16" rx="4" fill="#222"/><rect x="22" y="-158" width="9" height="16" rx="4" fill="#222"/><path d="M-26,-144 Q-22,-128 -8,-130" stroke="#222" stroke-width="2" fill="none"/>`;
+  // rosto
+  const olhoR=humor==="surpreso"?3.6:3;
+  g+=`<circle cx="-9" cy="-150" r="${olhoR}" fill="#1E1E1E"/><circle cx="9" cy="-150" r="${olhoR}" fill="#1E1E1E"/>`;
+  const sob={feliz:"M-14,-159 L-5,-160 M5,-160 L14,-159",preocupado:"M-14,-158 L-5,-162 M5,-162 L14,-158",bravo:"M-14,-162 L-5,-158 M5,-158 L14,-162",surpreso:"M-14,-163 Q-9,-167 -4,-163 M4,-163 Q9,-167 14,-163",neutro:"M-14,-160 L-5,-160 M5,-160 L14,-160",fala:"M-14,-159 L-5,-161 M5,-161 L14,-159"}[humor]||"";
+  g+=`<path d="${sob}" stroke="${c.cabelo==="careca"?"#3A2A1E":c.corCab}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  g+=`<path d="M-2,-146 Q2,-141 -1,-139" stroke="rgba(0,0,0,.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  if(c.oculos) g+=`<g stroke="#1E1E1E" stroke-width="1.8" fill="rgba(255,255,255,.15)"><circle cx="-9" cy="-150" r="7"/><circle cx="9" cy="-150" r="7"/><path d="M-2,-151 L2,-151"/></g>`;
+  if(c.bigode) g+=`<path d="M-11,-137 Q0,-143 11,-137 Q6,-134 0,-137 Q-6,-134 -11,-137Z" fill="${c.cabelo==="careca"?"#3A2A1E":c.corCab}"/>`;
+  const boca={feliz:"M-9,-134 Q0,-125 9,-134",neutro:"M-7,-132 L7,-132",preocupado:"M-8,-130 Q0,-136 8,-130",bravo:"M-8,-130 Q0,-135 8,-130"}[humor];
+  if(humor==="surpreso") g+=`<ellipse cx="0" cy="-131" rx="4.5" ry="5.5" fill="#6E2C2C"/>`;
+  else if(humor==="fala") g+=`<path d="M-9,-134 Q0,-122 9,-134Z" fill="#6E2C2C"/>`;
+  else g+=`<path d="${boca}" stroke="#6E2C2C" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  g+=`<circle cx="-15" cy="-139" r="4" fill="#E74C3C" opacity=".15"/><circle cx="15" cy="-139" r="4" fill="#E74C3C" opacity=".15"/>`;
+  g+=`</g>`;
+  return g;
+}
+
+// ===== Cenários =====
+function fundo(tipo){
+  if(tipo==="obra") return `<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F5"/><stop offset="1" stop-color="#E9F6FB"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#ceu)"/>
+    <g stroke="#E0A800" stroke-width="4" fill="none"><path d="M318,240 L318,40 M300,48 L392,48 M318,40 L300,48 M318,62 L392,48"/><path d="M318,60 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10 l10,10 l-10,10"/></g>
+    <path d="M380,48 L380,90" stroke="#555" stroke-width="2"/><rect x="372" y="90" width="16" height="10" fill="#7F8C8D"/>
+    <g fill="#B0BEC5"><rect x="190" y="120" width="10" height="130"/><rect x="250" y="120" width="10" height="130"/><rect x="190" y="116" width="76" height="9"/><rect x="190" y="176" width="76" height="9"/></g>
+    <rect x="0" y="250" width="400" height="50" fill="#D7B98E"/><rect x="0" y="250" width="400" height="4" fill="#C49A63"/>`;
+  if(tipo==="escritorio") return `<rect width="400" height="300" fill="#F4EFE6"/><rect x="0" y="252" width="400" height="48" fill="#CFC6B8"/>
+    <rect x="250" y="40" width="110" height="90" rx="4" fill="#BFE3F5" stroke="#fff" stroke-width="6"/><path d="M305,40 V130 M250,85 H360" stroke="#fff" stroke-width="4"/>
+    <rect x="20" y="50" width="70" height="50" rx="3" fill="#fff" stroke="#D5CEC2"/><path d="M28,64 h40 M28,74 h50 M28,84 h30" stroke="#C9D3DB" stroke-width="4"/>
+    <g><rect x="360" y="210" width="22" height="42" rx="3" fill="#B3541E"/><circle cx="371" cy="196" r="18" fill="#3E8E5A"/><circle cx="360" cy="206" r="12" fill="#4CA86A"/></g>`;
+  if(tipo==="almox") return `<rect width="400" height="300" fill="#E5E8EA"/><rect x="0" y="252" width="400" height="48" fill="#B9C0C4"/>
+    ${[0,1,2].map(i=>`<rect x="${10+i*130}" y="40" width="120" height="6" fill="#5D6D7E"/><rect x="${10+i*130}" y="110" width="120" height="6" fill="#5D6D7E"/><rect x="${10+i*130}" y="180" width="120" height="6" fill="#5D6D7E"/><rect x="${10+i*130}" y="40" width="5" height="212" fill="#5D6D7E"/><rect x="${125+i*130}" y="40" width="5" height="212" fill="#5D6D7E"/>
+    <rect x="${22+i*130}" y="78" width="30" height="32" fill="#D4A373"/><rect x="${56+i*130}" y="86" width="26" height="24" fill="#C08552"/><rect x="${86+i*130}" y="72" width="30" height="38" fill="#D4A373"/><rect x="${24+i*130}" y="150" width="40" height="30" fill="#C08552"/><rect x="${70+i*130}" y="146" width="44" height="34" fill="#D4A373"/>`).join("")}`;
+  if(tipo==="patio") return `<rect width="400" height="300" fill="#CDEBF7"/><rect x="0" y="200" width="400" height="100" fill="#8E979C"/><path d="M0,250 H400" stroke="#F4F6F7" stroke-width="4" stroke-dasharray="26 18"/>
+    <rect x="20" y="90" width="150" height="110" fill="#D5D8DC"/><path d="M14,92 L95,55 L176,92Z" fill="#7F8C8D"/><rect x="45" y="130" width="100" height="70" fill="#566573"/><path d="M45,145 H145 M45,160 H145 M45,175 H145 M45,190 H145" stroke="#4D5D6C" stroke-width="3"/>`;
+  return `<rect width="400" height="300" fill="#EEF2F1"/>`;
+}
+
+// ===== Objetos =====
+const OBJ={
+  caminhao:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="-70" width="120" height="50" rx="4" fill="#F2B705"/><rect x="120" y="-80" width="50" height="60" rx="6" fill="#E67E22"/><rect x="132" y="-72" width="28" height="22" rx="3" fill="#BFE3F5"/><path d="M20,-70 L60,-120 L100,-120" stroke="#E0A800" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="30" cy="-18" r="17" fill="#222"/><circle cx="30" cy="-18" r="7" fill="#999"/><circle cx="140" cy="-18" r="17" fill="#222"/><circle cx="140" cy="-18" r="7" fill="#999"/></g>`,
+  vala:(x,y)=>`<g transform="translate(${x},${y})"><path d="M0,0 L120,0 L105,26 L15,26Z" fill="#6E4F2E"/><path d="M-10,0 h-14 l7,-26z M134,0 h14 l-7,-26z" fill="#E67E22"/><path d="M-21,-10 h8 M137,-10 h8" stroke="#fff" stroke-width="3"/></g>`,
+  andaime:(x,y)=>`<g transform="translate(${x},${y})" stroke="#7F8C8D" stroke-width="5" fill="none"><path d="M0,0 V-150 M70,0 V-150 M0,-75 H70 M0,-150 H70 M0,0 L70,-75 M0,-75 L70,-150"/><rect x="-6" y="-156" width="82" height="8" fill="#C08552" stroke="none"/></g>`,
+  tabua:(x,y,r=0)=>`<rect x="${x}" y="${y}" width="70" height="9" rx="2" fill="#C08552" transform="rotate(${r} ${x+35} ${y+4})"/>`,
+  tambor:(x,y,t="ÓLEO")=>`<g transform="translate(${x},${y})"><rect x="0" y="-52" width="38" height="52" rx="4" fill="#2C3E50"/><rect x="0" y="-40" width="38" height="4" fill="#5D6D7E"/><rect x="0" y="-16" width="38" height="4" fill="#5D6D7E"/><text x="19" y="-24" font-size="9" fill="#F2B705" text-anchor="middle" font-family="Arial" font-weight="700">${t}</text></g>`,
+  balde:`<g transform="translate(-14,-90)"><path d="M0,0 L28,0 L24,30 L4,30Z" fill="#7F8C8D"/><ellipse cx="14" cy="2" rx="14" ry="4" fill="#1B1B1B"/></g>`,
+  caixa:`<g transform="translate(-20,-112)"><rect width="40" height="32" fill="#C08552"/><path d="M0,10 H40 M20,0 V10" stroke="#8E5B34" stroke-width="2"/></g>`,
+  coletores:(x,y)=>`<g transform="translate(${x},${y})">${[["#1F5FA8","PAPEL"],["#C0392B","PLÁST."],["#2E8B57","VIDRO"],["#F2B705","METAL"],["#E67E22","PERIG."]].map(([c,t],i)=>`<g transform="translate(${i*36},0)"><rect x="0" y="-48" width="32" height="48" rx="3" fill="${c}"/><rect x="-2" y="-54" width="36" height="8" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)"/><text x="16" y="-22" font-size="7" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">${t}</text></g>`).join("")}</g>`,
+  cacamba:(x,y)=>`<g transform="translate(${x},${y})"><path d="M0,-40 L110,-40 L96,0 L14,0Z" fill="#E67E22"/><path d="M8,-44 l12,-12 l14,8 l18,-14 l16,10 l20,-8 l14,16z" fill="#95A5A6"/></g>`,
+  mesa:(x,y,tela="#BFE3F5")=>`<g transform="translate(${x},${y})"><rect x="0" y="-58" width="150" height="10" fill="#8E5B34"/><rect x="10" y="-48" width="8" height="48" fill="#6E4527"/><rect x="132" y="-48" width="8" height="48" fill="#6E4527"/><rect x="40" y="-112" width="72" height="48" rx="4" fill="#2C3E50"/><rect x="45" y="-107" width="62" height="38" fill="${tela}"/><rect x="70" y="-64" width="12" height="6" fill="#2C3E50"/></g>`,
+  doc:(x,y,t,cor="#fff",r=0)=>`<g transform="translate(${x},${y}) rotate(${r})"><rect x="-22" y="-28" width="44" height="56" rx="3" fill="${cor}" stroke="#12344D" stroke-width="2"/><text x="0" y="-10" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700" fill="#12344D">${t}</text><path d="M-14,2 h28 M-14,10 h28 M-14,18 h18" stroke="#9FB3C0" stroke-width="2.5"/></g>`,
+  alerta:(x,y)=>`<g transform="translate(${x},${y})"><path d="M0,-26 L24,16 L-24,16Z" fill="#F2B705" stroke="#12344D" stroke-width="3" stroke-linejoin="round"/><rect x="-2.5" y="-12" width="5" height="15" fill="#12344D"/><circle cx="0" cy="9" r="3" fill="#12344D"/></g>`,
+  certo:(x,y)=>`<g transform="translate(${x},${y})"><circle r="18" fill="#2E8B57"/><path d="M-8,0 L-2,7 L9,-7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  errado:(x,y)=>`<g transform="translate(${x},${y})"><circle r="18" fill="#C8362F"/><path d="M-7,-7 L7,7 M7,-7 L-7,7" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`,
+  relogio:(x,y,t)=>`<g transform="translate(${x},${y})"><circle r="22" fill="#fff" stroke="#12344D" stroke-width="4"/><path d="M0,0 V-13 M0,0 L9,5" stroke="#12344D" stroke-width="3" stroke-linecap="round"/>${t?`<rect x="-26" y="26" width="52" height="16" rx="8" fill="#12344D"/><text y="38" font-size="11" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">${t}</text>`:""}</g>`,
+  calendario:(x,y,t)=>{const w=t.length>5?72:52,f=t.length>5?14:17;return `<g transform="translate(${x},${y})"><rect x="${-w/2}" y="-24" width="${w}" height="50" rx="5" fill="#fff" stroke="#12344D" stroke-width="3"/><rect x="${-w/2}" y="-24" width="${w}" height="13" rx="4" fill="#C8362F"/><text y="16" font-size="${f}" text-anchor="middle" font-family="Arial" font-weight="700" fill="#12344D">${t}</text></g>`;},
+  pendrive:(x,y)=>`<g transform="translate(${x},${y}) rotate(-20)"><rect x="0" y="0" width="30" height="13" rx="3" fill="#C0392B"/><rect x="30" y="3" width="9" height="7" fill="#BDC3C7"/></g>`,
+  nuvem:(x,y,t)=>`<g transform="translate(${x},${y})"><path d="M-30,10 Q-44,10 -40,-4 Q-38,-18 -22,-14 Q-16,-30 2,-26 Q18,-34 26,-16 Q42,-14 38,2 Q38,12 26,10Z" fill="#fff" stroke="#1F5FA8" stroke-width="3"/><text y="2" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1F5FA8">${t}</text></g>`,
+  dinheiro:(x,y)=>`<g transform="translate(${x},${y})"><rect x="-24" y="-13" width="48" height="26" rx="3" fill="#7DCEA0" stroke="#1E8449" stroke-width="2"/><circle r="7" fill="none" stroke="#1E8449" stroke-width="2"/><text y="4" font-size="10" text-anchor="middle" font-family="Arial" font-weight="700" fill="#1E8449">$</text></g>`,
+  pneu:(x,y)=>`<g transform="translate(${x},${y})"><circle r="20" fill="#222"/><circle r="9" fill="#888"/><path d="M-14,-14 l6,6 M14,-14 l-6,6 M-14,14 l6,-6 M14,14 l-6,-6" stroke="#444" stroke-width="3"/></g>`,
+  mancha:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="6" fill="#1B1B1B" opacity=".75"/>`,
+  latas:(x,y)=>`<g transform="translate(${x},${y})"><rect x="0" y="-30" width="24" height="30" rx="3" fill="#5DADE2"/><path d="M28,-30 h22 l-2,10 l3,6 l-3,14 h-20z" fill="#5DADE2"/><path d="M30,-20 l6,4 l-4,6" stroke="#2471A3" stroke-width="2" fill="none"/><rect x="56" y="-36" width="22" height="36" rx="3" fill="#E74C3C"/><text x="67" y="-14" font-size="7" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">SOLV.</text></g>`,
+  bacia:(x,y)=>`<g transform="translate(${x},${y})"><rect x="0" y="-10" width="90" height="10" fill="#F2B705"/><rect x="6" y="-50" width="22" height="40" rx="3" fill="#C0392B"/><rect x="34" y="-50" width="22" height="40" rx="3" fill="#2C3E50"/><rect x="62" y="-50" width="22" height="40" rx="3" fill="#C0392B"/></g>`
+};
+
+// ===== Histórias (uma por área) =====
+// Quadro: f=fundo, p=[personagem, x, {humor,pose,vira,s}], o=objetos SVG, n=narração, b=[[x do falante, texto]]
+const HIST={
+operacional:{titulo:"Sem APR, não começa!",quadros:[
+ {f:"obra",n:"Segunda-feira, 7h. Frente de escavação.",o:[OBJ.vala(150,256)],p:[["tiao",90,{humor:"fala",pose:"aponta"}],["juca",310,{humor:"feliz",vira:1}]],
+  b:[[90,"Bora abrir essa vala que o prazo tá apertado!"],[310,"Bora, chefe!"]]},
+ {f:"obra",o:[OBJ.vala(150,256),OBJ.alerta(200,120)],p:[["bruno",320,{humor:"bravo",pose:"pare",vira:1}],["tiao",90,{humor:"preocupado"}]],
+  b:[[320,"Opa! Cadê a APR e a PT?"],[90,"A gente faz depois, é rapidinho..."]]},
+ {f:"obra",o:[OBJ.doc(200,190,"APR"),OBJ.doc(250,196,"PT","#FFF7D6",8)],p:[["bruno",90,{humor:"fala",pose:"aponta"}],["juca",330,{humor:"surpreso",pose:"telefone",vira:1}]],
+  b:[[90,"Escavação, altura e eletricidade só começam com APR e PT assinadas!"],[330,"E o procedimento que me mandaram no WhatsApp?"]]},
+ {f:"obra",o:[OBJ.certo(345,80)],p:[["iris",80,{humor:"fala",pose:"prancheta"}],["tiao",210,{humor:"feliz",pose:"acena"}],["juca",320,{humor:"feliz",vira:1}]],
+  b:[[80,"Documento válido é só o do ConstruPOP ou do BOOK da obra, conferindo código e revisão."],[230,"APR assinada e DDS feito. Agora sim!"]]}
+]},
+sst:{titulo:"Quase acidente também conta",quadros:[
+ {f:"obra",n:"Uma tábua escorrega do andaime...",o:[OBJ.andaime(250,252),OBJ.tabua(150,215,25)],p:[["juca",110,{humor:"surpreso",pose:"comemora"}]],
+  b:[[110,"Ufa! Passou raspando!"]]},
+ {f:"obra",o:[OBJ.tabua(150,240,0)],p:[["juca",100,{humor:"preocupado",pose:"aponta"}],["tiao",310,{humor:"bravo",pose:"pare",vira:1}]],
+  b:[[100,"Vou arrumar tudo antes que alguém veja..."],[310,"Para! Não mexe no cenário!"]]},
+ {f:"obra",n:"Menos de 10 minutos depois.",o:[OBJ.relogio(200,90,"10 min")],p:[["tiao",90,{humor:"fala",pose:"telefone"}],["bruno",320,{humor:"fala",pose:"prancheta",vira:1}]],
+  b:[[90,"Supervisor, quase acidente no bloco B!"],[320,"Eu mando o Alerta SMS em até 24 horas."]]},
+ {f:"escritorio",o:[OBJ.calendario(200,110,"48h"),OBJ.calendario(270,110,"7 dias")],p:[["bruno",80,{humor:"fala",pose:"aponta"}],["iris",340,{humor:"feliz",pose:"prancheta",vira:1}]],
+  b:[[80,"Comissão de investigação em até 48 h e relatório SST-FORM-17 em 7 dias."],[340,"Desvio sem registro se repete!"]]}
+]},
+"meio-ambiente":{titulo:"Óleo no lugar errado",quadros:[
+ {f:"obra",o:[OBJ.cacamba(240,252)],p:[["juca",120,{humor:"feliz",pose:"carrega",carga:OBJ.balde}]],
+  b:[[120,"Vou jogar esse resto de óleo na caçamba de entulho."]]},
+ {f:"obra",o:[OBJ.cacamba(240,252)],p:[["dani",90,{humor:"bravo",pose:"pare",obra:1}],["juca",290,{humor:"surpreso",vira:1}]],
+  b:[[90,"Para! Misturou óleo com resíduo comum, tudo vira Classe I, perigoso!"],[290,"Eita, não sabia!"]]},
+ {f:"obra",o:[OBJ.coletores(170,252)],p:[["dani",90,{humor:"fala",pose:"aponta",obra:1}]],
+  b:[[90,"Cada resíduo no coletor da sua cor. Perigoso vai coberto, com contenção e kit de mitigação."]]},
+ {f:"obra",o:[OBJ.doc(200,190,"MTR")],p:[["tiao",90,{humor:"preocupado",pose:"pensa"}],["dani",320,{humor:"fala",pose:"prancheta",vira:1,obra:1}]],
+  b:[[90,"E o entulho? Pode ir pro terreno vazio ali?"],[320,"Nunca! Só com transportador e destinador licenciados, MTR e certificado."]]}
+]},
+almoxarifado:{titulo:"Conferir antes de assinar",quadros:[
+ {f:"almox",n:"Chega uma carga no almoxarifado.",o:[OBJ.latas(170,252)],p:[["ent",90,{humor:"fala",pose:"prancheta"}],["neide",320,{humor:"feliz",vira:1}]],
+  b:[[90,"Entrega de tinta e solvente! Assina aqui?"],[320,"Primeiro eu confiro."]]},
+ {f:"almox",o:[OBJ.latas(60,252),OBJ.alerta(130,170)],p:[["neide",270,{humor:"preocupado",pose:"prancheta",vira:1}]],
+  b:[[270,"Conferindo no ALMOX-FORM-02... Duas latas amassadas e o solvente veio sem FDS."]]},
+ {f:"almox",o:[OBJ.errado(200,130)],p:[["neide",90,{humor:"fala",pose:"aponta"}],["ent",320,{humor:"preocupado",vira:1}]],
+  b:[[90,"Avaria: fotos, registro e quarentena. Químico sem FDS eu recuso."],[320,"Tá bom, levo de volta."]]},
+ {f:"almox",o:[OBJ.bacia(170,252)],p:[["neide",90,{humor:"fala",pose:"telefone"}]],
+  b:[[90,"Suprimentos, recusei parte da carga. Mandei a RNC com fotos. E os químicos já estão na bacia de contenção!"]]}
+]},
+suprimentos:{titulo:"Compra rápida, compra certa",quadros:[
+ {f:"escritorio",o:[OBJ.mesa(130,252)],p:[["tiao",80,{humor:"fala",pose:"telefone"}],["carla",330,{humor:"neutro",pose:"telefone",vira:1}]],
+  b:[[80,"Carla, preciso de luvas pra amanhã! Compra do meu cunhado, que é mais rápido."],[330,"Hmm..."]]},
+ {f:"escritorio",o:[OBJ.mesa(220,252)],p:[["carla",110,{humor:"fala",pose:"aponta"}]],
+  b:[[110,"Parente de colaborador só com aval da Diretoria. E EPI é item crítico: 3 orçamentos e fornecedor qualificado."]]},
+ {f:"escritorio",o:[OBJ.mesa(200,252,"#D6EAF8"),`<text x="275" y="172" font-size="13" font-family="Arial" font-weight="700" fill="#12344D" text-anchor="middle">IZZY</text>`],p:[["carla",110,{humor:"fala",pose:"aponta"}]],
+  b:[[110,"Tudo pela plataforma IZZY, com as 3 aprovações antes da OC."]]},
+ {f:"escritorio",o:[OBJ.certo(200,100)],p:[["tiao",80,{humor:"preocupado",pose:"pensa"}],["carla",320,{humor:"feliz",pose:"prancheta",vira:1}]],
+  b:[[80,"E se for emergência?"],[320,"Caixinha da obra, e depois regulariza no IZZY!"]]}
+]},
+frotas:{titulo:"Checklist antes de rodar",quadros:[
+ {f:"patio",o:[OBJ.caminhao(200,270,1)],p:[["ze",110,{humor:"feliz",pose:"acena"}]],
+  b:[[110,"Vou só dar uma saidinha com o munck!"]]},
+ {f:"patio",o:[OBJ.caminhao(200,270,1)],p:[["rafa",90,{humor:"bravo",pose:"pare",obra:1}],["ze",230,{humor:"preocupado",vira:1}]],
+  b:[[90,"Fez o checklist FRO-FORM-11?"],[230,"Ontem tava tudo certo..."]]},
+ {f:"patio",o:[OBJ.pneu(230,250),OBJ.mancha(300,276),OBJ.alerta(300,150)],p:[["ze",110,{humor:"surpreso",pose:"prancheta"}]],
+  b:[[110,"Pneu careca e vazamento de óleo!"]]},
+ {f:"patio",o:[OBJ.certo(200,100)],p:[["rafa",80,{humor:"fala",pose:"aponta",obra:1}],["ze",320,{humor:"feliz",pose:"acena",vira:1}]],
+  b:[[80,"Problema vai pra Frotas antes de rodar. E só dirige quem é habilitado, designado e com CNH válida."],[320,"Entendido!"]]}
+]},
+rh:{titulo:"Contratou? Prepara antes!",quadros:[
+ {f:"escritorio",o:[OBJ.mesa(220,252)],p:[["tiao",90,{humor:"fala",pose:"telefone"}],["paula",300,{humor:"neutro",vira:1}]],
+  b:[[90,"Paula, contratei um ajudante. Ele já pode subir no andaime hoje?"]]},
+ {f:"escritorio",o:[OBJ.doc(220,170,"ASO")],p:[["paula",100,{humor:"fala",pose:"pare"}]],
+  b:[[100,"Ainda não! Primeiro o ASO, checando os riscos da função com a Segurança."]]},
+ {f:"escritorio",o:[OBJ.mesa(170,252,"#D5F5E3"),`<text x="245" y="172" font-size="10" font-family="Arial" font-weight="700" fill="#12344D" text-anchor="middle">Nota ≥ 6</text>`],p:[["paula",90,{humor:"fala",pose:"aponta"}]],
+  b:[[90,"Depois, a trilha no ConstruEDUCA pela matriz RHU-MT-01, com avaliação de eficácia."]]},
+ {f:"escritorio",p:[["iris",90,{humor:"fala",pose:"prancheta"}],["paula",310,{humor:"feliz",pose:"aponta",vira:1}]],
+  b:[[90,"Como você comprova que alguém é competente?"],[310,"Requisitos do cargo atendidos, treinamentos válidos e eficácia aprovada!"]]}
+]},
+dp:{titulo:"CAT não espera",quadros:[
+ {f:"escritorio",n:"Depois de um acidente de trabalho...",o:[OBJ.mesa(200,252)],p:[["marcos",100,{humor:"preocupado",pose:"prancheta"}]],
+  b:[[100,"O acidente foi caracterizado como do trabalho."]]},
+ {f:"escritorio",o:[OBJ.calendario(200,120,"1º dia")],p:[["tiao",80,{humor:"neutro",pose:"pensa"}],["marcos",320,{humor:"bravo",pose:"pare",vira:1}]],
+  b:[[80,"Dá pra deixar a CAT pra semana que vem?"],[320,"Não! CAT sai até o 1º dia útil, com ou sem afastamento."]]},
+ {f:"escritorio",o:[OBJ.doc(210,170,"ASO","#FDEDEC"),OBJ.errado(250,120)],p:[["marcos",100,{humor:"surpreso",pose:"aponta"}]],
+  b:[[100,"E esse colaborador está com ASO vencido. Não pode ficar em campo!"]]},
+ {f:"escritorio",o:[OBJ.dinheiro(205,150)],p:[["marcos",90,{humor:"fala",pose:"prancheta"}],["iris",320,{humor:"feliz",vira:1}]],
+  b:[[90,"Guias de FGTS, IRRF, VT e VR vão pro Financeiro no prazo."],[320,"DP em dia é trabalhador protegido!"]]}
+]},
+financeiro:{titulo:"Pagamento com regra",quadros:[
+ {f:"escritorio",o:[OBJ.mesa(170,252)],p:[["sergio",90,{humor:"neutro",pose:"telefone"}]],
+  b:[[-1,"(No telefone) Sérgio, paga hoje R$ 3.500 desse fornecedor, na conta do sócio dele."]]},
+ {f:"escritorio",o:[OBJ.dinheiro(230,140),OBJ.alerta(290,140)],p:[["sergio",100,{humor:"fala",pose:"pare"}]],
+  b:[[100,"Opa! Acima de R$ 2.000 quem libera é a Diretoria Financeira."]]},
+ {f:"escritorio",o:[OBJ.doc(220,170,"NF"),OBJ.certo(262,130)],p:[["sergio",100,{humor:"fala",pose:"aponta"}]],
+  b:[[100,"E só pago na conta com o mesmo CNPJ da nota, depois que o Almoxarifado valida o recebimento."]]},
+ {f:"escritorio",p:[["iris",90,{humor:"fala",pose:"prancheta"}],["sergio",310,{humor:"feliz",pose:"aponta",vira:1}]],
+  b:[[90,"E a caixinha da obra?"],[310,"Só com termo FIN-FORM-11 e prestação de contas com notas legíveis."]]}
+]},
+comercial:{titulo:"Prometer só o que dá pra entregar",quadros:[
+ {f:"escritorio",o:[OBJ.calendario(230,130,"30 dias")],p:[["renata",100,{humor:"feliz",pose:"telefone"}]],
+  b:[[100,"O cliente quer a obra em 30 dias. Vou fechar agora!"]]},
+ {f:"escritorio",p:[["tiao",300,{humor:"surpreso",pose:"pare",vira:1}],["renata",100,{humor:"preocupado"}]],
+  b:[[300,"30 dias? Sem consultar o Operacional? Não dá!"]]},
+ {f:"escritorio",o:[OBJ.doc(220,170,"Análise"),OBJ.certo(260,128)],p:[["renata",100,{humor:"fala",pose:"prancheta"}]],
+  b:[[100,"Então faço a análise crítica: requisitos claros, capacidade de atender e registro."]]},
+ {f:"escritorio",p:[["renata",90,{humor:"fala",pose:"aponta"}],["iris",320,{humor:"feliz",pose:"prancheta",vira:1}]],
+  b:[[90,"E passo as exigências de SST e ambientais do cliente pro Operacional."],[320,"Só assumimos o que conseguimos entregar!"]]}
+]},
+ti:{titulo:"Arquivo no lugar certo",quadros:[
+ {f:"escritorio",o:[OBJ.mesa(150,252),OBJ.pendrive(70,150)],p:[["paula",90,{humor:"feliz",pose:"aponta"}],["lucas",330,{humor:"surpreso",vira:1}]],
+  b:[[90,"Vou levar a planilha da obra no pen drive pra casa."],[330,"Epa!"]]},
+ {f:"escritorio",o:[OBJ.nuvem(250,140,"INTRANET")],p:[["lucas",100,{humor:"fala",pose:"aponta"}]],
+  b:[[100,"Arquivo de trabalho vai na pasta do setor na Intranet, com backup diário. Nada de pen drive ou e-mail pessoal."]]},
+ {f:"escritorio",p:[["marcos",90,{humor:"neutro",pose:"prancheta"}],["lucas",310,{humor:"fala",pose:"aponta",vira:1}]],
+  b:[[90,"Lucas, um colaborador saiu da empresa hoje."],[310,"Então a conta dele é desativada hoje mesmo."]]},
+ {f:"escritorio",o:[OBJ.mesa(150,252)],p:[["lucas",90,{humor:"fala",pose:"aponta"}],["iris",330,{humor:"feliz",vira:1}]],
+  b:[[90,"Acesso novo só com autorização do gestor."],[330,"E o ConstruPOP sempre na revisão vigente!"]]}
+]},
+sgi:{titulo:"Ação feita não é ação eficaz",quadros:[
+ {f:"escritorio",o:[OBJ.doc(200,170,"RNC")],p:[["tiao",90,{humor:"feliz",pose:"aponta"}],["iris",320,{humor:"neutro",pose:"prancheta",vira:1}]],
+  b:[[90,"A ação da RNC já foi feita. Posso encerrar?"],[320,"Ainda não."]]},
+ {f:"escritorio",o:[OBJ.doc(220,170,"FORM-06")],p:[["iris",100,{humor:"fala",pose:"aponta"}]],
+  b:[[100,"Toda NC tem contenção, causa raiz e verificação de eficácia no SGI-FORM-06."]]},
+ {f:"escritorio",n:"Algumas semanas depois...",o:[OBJ.certo(200,110)],p:[["iris",90,{humor:"fala",pose:"prancheta"}],["tiao",310,{humor:"neutro",pose:"pensa",vira:1}]],
+  b:[[90,"O problema não voltou. Eficácia registrada, agora encerra!"],[310,"E se tivesse voltado?"]]},
+ {f:"escritorio",o:[OBJ.calendario(240,120,"24 meses")],p:[["iris",100,{humor:"fala",pose:"aponta"}]],
+  b:[[100,"O ciclo recomeça! E documento só vale depois de aprovado e publicado no ConstruPOP."]]}
+]}
+};
+
+const LINK_CARTAO="https://kleiton-construperj.github.io/cartao-sgi/";
+function quadro(qd,i){
+  const pessoas=qd.p.map(([id,x,o])=>pessoa(id,Object.assign({x,s:.86,obra:qd.f==="obra"},o))).join("");
+  const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fundo(qd.f)}${(qd.o||[]).join("")}${pessoas}</svg>`;
+  const nb=qd.b.length, topo=qd.n?13:3;
+  const bals=qd.b.map(([x,t],k)=>{
+    let l,w;
+    if(nb===1){w=t.length>70?70:t.length>40?60:46; l=Math.min(Math.max(x/4-w/2,3),97-w);}
+    else{w=46; l=k===0?2:52;}
+    const cauda=Math.min(Math.max((x/4-l)/w*100,12),88);
+    if(x<0) return `<div class="bal voz" style="left:${Math.max(l,30)}%;width:${w}%;top:${topo}%">${t}</div>`;
+    return `<div class="bal" style="left:${l}%;width:${w}%;top:${topo}%;--cauda:${cauda}%">${t}</div>`;
+  }).join("");
+  const fala=qd.b.map(([x,t])=>t).join(" / ");
+  return `<figure class="q" style="margin:0" aria-label="Quadro ${i+1}: ${(qd.n?qd.n+" ":"")+fala.replace(/"/g,"'")}">${svg}${qd.n?`<div class="n">${qd.n}</div>`:""}${bals}<span class="num">${i+1}</span></figure>`;
+}
+function historia(a){
+  const h=HIST[a.id];
+  return `<section class="pagina hist" id="h-${a.id}"><div class="faixa"></div>
+  <div class="topo"><span class="area">${a.nome}</span><h2>${h.titulo}</h2></div>
+  <div class="miolo">
+   <div class="quadros">${h.quadros.map(quadro).join("")}</div>
+   <div class="licao">
+    <div><h3>Lição do dia</h3><ul>${a.crit.map(([t,x])=>`<li><span class="tag ${t}">${t.toUpperCase()}</span><span>${x}</span></li>`).join("")}</ul></div>
+    <div><h3>Nunca faça</h3><ul class="nunca">${a.nunca.map(x=>`<li><span>${x}</span></li>`).join("")}</ul>
+    <p class="docs">Documentos-base: ${a.docs}</p></div>
+   </div>
+   <p class="rodape">Turma do SGI · Construperj · ISO 9001, 14001 e 45001<span class="web"> · <a href="${LINK_CARTAO}#so-${a.id}">Ver o Cartão SGI de ${a.nome}</a></span></p>
+  </div></section>`;
+}
+function turmaSVG(){
+  const ids=["iris","tiao","juca","bruno","dani","neide","carla","rafa","ze","paula","marcos","sergio","renata","lucas"];
+  return `<rect y="250" width="800" height="30" fill="#12344D" opacity=".12"/>`+ids.map((id,i)=>pessoa(id,{x:40+i*(720/(ids.length-1)),y:i%2?262:240,s:.78,humor:"feliz",pose:"acena"})).join("");
+}
+function capa(){
+  const ids=["iris","tiao","juca","bruno","dani","neide","carla","rafa","ze","paula","marcos","sergio","renata","lucas"];
+  const fig=ids.map((id,i)=>pessoa(id,{x:40+i*(720/(ids.length-1)),y:i%2?262:240,s:.78,humor:i%3?"feliz":"fala",pose:["prancheta","acena","comemora","aponta","acena","prancheta","normal","aponta","acena","normal","prancheta","normal","acena","aponta"][i]})).join("");
+  return `<section class="pagina capa"><div class="faixa"></div><div class="miolo">
+   <span class="num">Edição nº 1</span>
+   <h1>Turma do SGI</h1>
+   <p class="sub">Construperj em quadrinhos · Qualidade, Meio Ambiente e Segurança</p>
+   <svg viewBox="0 0 800 280" aria-hidden="true"><rect y="250" width="800" height="30" fill="#12344D" opacity=".12"/>${fig}</svg>
+   <ul class="turma">${ids.map(id=>`<li><b>${TURMA[id].nome}</b>${TURMA[id].papel}</li>`).join("")}</ul>
+   <p class="dica">12 histórias, uma para cada área. Escolha a sua no menu ou leia todas!</p>
+  </div></section>`;
+}
+function contracapa(){
+  return `<section class="pagina fim"><div class="faixa"></div><div class="miolo">
+   <h2>Vale para todo mundo</h2>
+   <ul>
+    <li>Documento oficial é o que está no ConstruPOP. Confira código e revisão antes de usar.</li>
+    <li>Baixe formulários na hora do uso, sem emendas à mão, e salve na Intranet do setor.</li>
+    <li>Faça seus treinamentos no ConstruEDUCA e participe dos DDS.</li>
+    <li>Comunique acidentes, incidentes e desvios sem demora.</li>
+    <li>Exerça o direito de recusa diante de risco grave e iminente.</li>
+    <li>Conheça a Política de QSMS e sugira melhorias.</li>
+   </ul>
+   <svg viewBox="0 0 800 280" aria-hidden="true" style="width:100%;height:auto;margin-top:auto">${turmaSVG()}</svg>
+   <p class="rodape" style="margin-top:16px">Os personagens e situações desta revista são fictícios, criados para fins de treinamento.<span class="web"><br>Consulte também o <a href="${LINK_CARTAO}">Cartão SGI</a>.</span></p>
+  </div></section>`;
+}
+const revista=document.getElementById("revista"), menu=document.getElementById("menu");
+revista.innerHTML=capa()+areas.map(historia).join("")+contracapa();
+menu.innerHTML=`<a href="#">Capa</a>`+areas.map(a=>`<a href="#${a.id}">${a.nome}</a>`).join("");
+function ir(){
+  const h=(location.hash||"").slice(1);
+  const so=h.startsWith("so-"), id=h.replace(/^so-/,"");
+  document.body.classList.toggle("so",so&&!!HIST[id]);
+  document.querySelectorAll(".hist").forEach(s=>s.hidden=so&&s.id!=="h-"+id);
+  menu.querySelectorAll("a").forEach(a=>a.setAttribute("aria-current",String(a.getAttribute("href")==="#"+id||(!id&&a.getAttribute("href")==="#"))));
+  if(id&&HIST[id]&&!so){const el=document.getElementById("h-"+id); if(el) el.scrollIntoView();}
+  else window.scrollTo(0,0);
+}
+addEventListener("hashchange",ir); ir();
+</script>
+</body>
+</html>
