@@ -91,7 +91,7 @@ nav button:focus-visible,.revelar:focus-visible{outline:3px solid var(--sinal);o
 @keyframes sobe{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cartao.ativo .inds li{animation:none}}
 [hidden]{display:none!important}
-.vez{display:inline-block;margin:10px 0 0 10px;color:var(--ink);font-weight:600}
+.vez{display:inline-block;margin:14px 0 0;color:var(--ink);font-weight:600}
 .quiz{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .quiz .corpo{padding:20px}
 .quiz .area{color:var(--muted);font-weight:600;margin:0}
@@ -333,18 +333,8 @@ areas.forEach(a=>{
      <div><h3>O auditor vai pedir</h3><ul>${a.aud.map(x=>`<li>${x}</li>`).join("")}</ul></div>
      <div><h3>Nunca faça</h3><ul class="nunca">${a.nunca.map(x=>`<li>${x}</li>`).join("")}</ul></div>
    </div>
-   <div class="auditor">
-     <p class="pergunta">O auditor pergunta: “${a.p}”</p>
-     <button class="revelar" aria-expanded="false">Ver a resposta esperada</button>
-     <div class="resposta"><div><p>${a.r}</p></div></div>
-     <a class="vez" href="#pergunta-${a.id}">Fazer o Minuto SGI</a>
-   </div></div>`;
-  const btn=c.querySelector(".revelar"), resp=c.querySelector(".resposta");
-  btn.addEventListener("click",()=>{
-    const aberta=resp.classList.toggle("aberta");
-    btn.setAttribute("aria-expanded",aberta);
-    btn.textContent=aberta?"Esconder a resposta":"Ver a resposta esperada";
-  });
+   <a class="vez" href="#pergunta-${a.id}">Fazer o Minuto SGI</a>
+   </div>`;
   cartoes.appendChild(c);
 });
 
